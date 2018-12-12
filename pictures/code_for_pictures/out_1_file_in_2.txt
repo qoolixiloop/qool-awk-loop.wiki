@@ -1,1 +1,4 @@
 f2 line3 c 3
+f2 repl b 2
+f2 line3 c 3
+f2 line4 d 4

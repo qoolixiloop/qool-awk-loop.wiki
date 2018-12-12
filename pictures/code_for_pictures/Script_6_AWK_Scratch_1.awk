@@ -1,110 +1,168 @@
 #!/usr/bin/awk -f
 
-# Keep a memory of previous lines 
-# Call: ./scriptname.awk arg1='hi from Shell' arg2 inputfile.txt
-# Interpreter awk -f
+# AWK Tutorial Script
+# =============================================================================
+# Called with: ./scriptname.awk arg1='hi from Shell' arg2 inputfile.txt
+# Interpreter/shebang: #!/usr/bin/awk -f
+# -----------------------------------------------------------------------------
 # Author: Roland Benz
 # Date: 11. Dec. 2018
+# -----------------------------------------------------------------------------
+# Remark: 
+#   AWK belongs to the C-family
+# -----------------------------------------------------------------------------
+# Content:
+# I) begin of USER DEFINEND FUNCTION block
+#   I.1) User defined function
+# II) begin of BEGIN block
+#   II.1) Print some start info 
+#   II.2) Call an external command (no control over output)
+#   II.3) Call an external command (with control over output)
+#   II.4) Print the command line arguments `-v arg=`
+#   II.5) Print the command line arguments `arg`
+#   II.6) Make a calculation
+#   II.7) Make another caluculation
+#   II.8) Make a substring
+#   II.9) Split a string into an associative array (=Python dictionary / Java hash map)
+#   II.10) Check if Regex does match a string (or vice versa)
+#   II.11) Make an associative array
+#   II.12) Print if key is in dictionary
+#   II.13) Make a multi dimensional array (indexed with default separator \034 as 1\0341)
+#   II.14) Call user defined function 
+#   II.15) Print `key: value` pair
+#   II.16) Sort an array's values
+#   II.17) Sort array's key
+#   II.18) Print awk's internal variables
+#   II.19) Print file with shell command
+#   II.20) Print file with `getline`
+#   II.21) Add file to process and print it
+#   II.22) Read whole file, substitute lines, and print to another file
+#   II.23) Counter variable to see what happens in READ FILE block 
+# III) begin of READ FILE block 1
+#   III.1) Own counter to count loops, loops go over all READ FILE blocks
+#   III.2) Skip line X in each read input file
+#   III.3) Skip a line X, all files are seen as only one big file
+#   III.4) Skip input file X
+#   III.5) Print awk's internal variables
+#   III.6) Apply a filter with `if` (put the regex on right hand side)
+#   III.7) Sum up field X
+#   III.8) Get a string and make a substitution on the string
+#   III.9) Get a string and make a substitution on the string
+#   III.10) Make a change to a line and write to another file
+#   III.11) Print file
+# IV) begin of READ FILE block 2
+#   IV.1) Infos show: new block but still same loop, same variable values
+#   IV.2) Build a memory of previous field: fill associative array
+#   IV.3) Build a memory of previous lines: assign to variables (or ass. array)
+# V) begin of END block
+#   V.1) Print associative array from FILE block 2 
+#   V.2) Print some bye bye message
+# -----------------------------------------------------------------------------
 
 
+# I) begin of USER DEFINEND FUNCTION block
+# I.1) User defined function
 function myfunc(g_1, g_2,    l_1, l_2){
+  print "-----I.1-------\n"
   printf("g_1=%s, g_2=%s, l_1=%s, l_2=%s", g_1, g_2, l_1,l_2)
   return 1234
-  print "-----13-------\n"
 }
+# I) end of USER DEFINEND FUNCTION block
 
 
-# begin of BEGIN block
+
+# II) begin of BEGIN block
 BEGIN{
   
-  # print some startinfo 
-  print "===============================================================\n"
+  # II.1) Print some start info 
+  print "=====II.1==========================================================\n"
   print "start the awk script\n"
-  print "===============================================================\n"
+  print "===================================================================\n"
   
-  # call an external command (no control over output)
-  system("date"); echo
-  print "-----27-------\n"
+  # II.2) Call an external command (no control over output)
+  print "\n-----II.2-------"                
+  system("date");                       # `system("shell command")`
   
-  # call an external command (with control over output)
-  cmd="date"
-  cmd | getline out
-  printf("date=%s\n", out)
-  print "-----33-------\n"
+  # II.3) Call an external command (with control over output)
+  print "\n-----II.3-------"
+  cmd="date"                            # variable assignment
+  cmd | getline out                     # `cmd |` calls cmd as a shell command
+  printf("date=%s\n", out)              # `getline out` assigns to variable out
 
-  #print the input arguments `arg=`
-  printf("arg1=%s\n", arg1)
-  print "-----37-------\n"
+  # II.4) Print the command line arguments `-v arg=`
+  print "\n-----II.4-------"
+  printf("arg1=%s\n", arg1)         
 
-  # print the input arguments `arg`
+  # II.5) Print the command line arguments `arg`
+  print "\n-----II.5-------"
   printf("ARGC=%d\n", ARGC)
   for (i = 0; i < ARGC; i++){
     printf "\tARGV[%d] = %s\n", i, ARGV[i]
   }
-  print "-----44-------\n"
   
-  # make a calculation
-  res = ((2*2+8)/4)^3
-  mod = res%7
+  # II.6) Make a calculation
+  print "\n-----II.6-------"
+  res = ((2*2+8)/4)^(4-1)                   # `^` to the power of
+  mod = res%7                               # `%` modulo
   printf("res=%f, mod=%f\n", res, mod)
-  print "-----50-------\n"
   
-  # make another caluculation
-  pi=3.14159265359
-  res = sin(pi/4)
+  # II.7) Make another caluculation
+  print "\n-----II.7-------"
+  pi=3.14159265359                           # variable assignment
+  res = sin(pi/4)                            # sinus
   printf("res=%f\n", res)
-  print "-----56-------\n"
 
-  # make a substring
+  # II.8) Make a substring
+  print "\n-----II.8-------"
   string="this is a string to cut..."
-  substring=substr(string,18,6)
+  substring=substr(string,18,6)              #substr(string, from, length)
   printf("substring=%s\n",substring)
-  print "-----62-------\n"
 
-  # split a string into an array
+  # II.9) Split a string into an associative array (=Python dictionary / Java hash map)
+  print "\n-----II.9-------"
   string="this;   is;;  a;string;;  to;;;; split"
-  regex=";+[ ]*"
-  split(string, dict, regex, seps)
-  for (key in dict){
-    printf("array_element_i=%s\n", dict[key])
+  regex=";+[ ]*"                             # regex as delimiter
+  split(string, dict, regex, seps)           # splits string into dictionary
+  for (key in dict){                         # iterate through dictionary keys
+    printf("key=%s\nvalue=%s\n", key, dict[key])
   }
-  print "-----71-------\n"
 
-  # check if regex matches string
+  # II.10) Check if Regex does match a string (or vice versa)
+  print "\n-----II.10-------"
   string="This is a test string: trying to match a regex"
   regex="test.*:"
   printf("string=%s\nregex=%s\n", string, regex)
-  match(string, regex)
-  print "string matched at position: "
-  printf("RSTART=%s\n", RSTART)
-  printf("RLENTH=%s\n", RLENGTH)
-  print "-----81-------\n"
+  match(string, regex)                  # tests regex on string 
+  print "string matched at position: "  # overwrite awk's internal vars
+  printf("RSTART=%s\n", RSTART)         # RSTART: match from (no match 0)
+  printf("RLENTH=%s\n", RLENGTH)        # RLENGTH: match length (no match -1)
   
-  # make an associative array (hash table, dict)
-  dict["name"]="Roland"
-  dict["size"]=183
+  # II.11) Make an associative array
+  print "\n-----II.11-------"
+  dict["name"]="King Kong"
+  dict["size"]=19.76
   printf("name=%s, size=%d\n", dict["name"], dict["size"])
-  print "-----87-------\n"
 
-  # print if key is in dict
+  # II.12) Print if key is in dictionary
+  print "\n-----II.12-------"
   key="size"
-  if (key in dict){
+  if (key in dict){                          # checks if key exists
     printf("size=%d\n", dict[key])
   }
-  print "-----94-------\n"
   
-  # make a matrix
+  # II.13) Make a multi dimensional array (indexed with default separator \034 as 1\0341)
+  print "\n-----II.13-------"
   mat[1][1]=99
   printf("mat_1_1=%d\n", mat[1][1]) 
-  print "-----99-------\n"
 
-  #call user defined function 
-  out=myfunc("hi","there","my","func")
+  # II.14) Call user defined function 
+  print "\n-----II.14-------"
+  out=myfunc("hi","there","my","func")      
   printf("\nout=%d\n",out)
-  print "-----104-------\n"
 
-  # print key: value
-  arr_source[4]="ra"
+  # II.15) Print `key: value` pair
+  print "\n-----II.15-------"
+  arr_source[4]="ra"             
   arr_source[1]="bu"
   arr_source[2]="ko"
   arr_source["hi"]="ni"
@@ -113,217 +171,223 @@ BEGIN{
   for (key in arr_source){
     printf("arr_source:: %s : %s\n", key, arr_source[key])
   }
-  print "-----116-------\n"
 
-  # sort an array's values
-  asort(arr_source, arr_dest)
+  # II.16) Sort an array's values
+  print "\n-----II.16-------"
+  asort(arr_source, arr_dest)        # reads arr_source and sorts into arr_dest
   for (key in arr_dest){
     printf("arr_dest:: %s : %s\n", key, arr_dest[key])
   }
-  print "-----123-------\n"
 
-  #sort array's key
-  asorti(arr_source,arr_dest)
+  # II.17) Sort array's key
+  print "\n-----II.17-------"
+  asorti(arr_source,arr_dest)        # reads arr_source and sorts into arr_dest
   for (key in arr_dest){
     printf("array_index_i=%s\n", arr_dest[key])
   }
-  print "-----130-------\n"
   
-  #print system variables
-  printf("FILENAME=%s\n", FILENAME)
-  printf("ARGV[ARGC-1]=%s\n", ARGV[ARGC-1])
-  printf("ARGC=%s\n", ARGC)
-  printf("FNR=%s\n", FNR)
-  printf("FS=%s\n", FS)
-  printf("NF=%s\n", NF)
-  printf("NR=%s\n", NR)
-  printf("OFS=%s\n", OFS)
-  printf("ORS=%s\n", ORS)
-  printf("RS=%s\n", RS)
-  printf("RT=%s\n", RT)
-  printf("RSTART=%s\n", RSTART)
-  printf("RLENTH=%s\n", RLENGTH)
-  printf("SUBSEP=%s\n", SUBSEP)
-  printf("SYMTAB=%s\n", SYMTAB[0])
-  printf("PROCINFO=%s\n", PROCINFO[0])
-  print "-----149-------\n"
+  # II.18) Print awk's internal variables
+  print "\n-----II.18-------"
+  printf("FILENAME=%s\n", FILENAME)         # current file read
+  printf("ARGV[ARGC-1]=%s\n", ARGV[ARGC-1]) # contains all files to be read
+  printf("ARGC=%s\n", ARGC)                 # size of ARGV
+  printf("ARGIND=%s\n", ARGIND)             # iterator of ARGV
+  printf("FNR=%s\n", FNR)                   # line number of file
+  printf("FS=%s\n", FS)                     # field separator
+  printf("NF=%s\n", NF)                     # number of fields in current line
+  printf("NR=%s\n", NR)                     # line number over all files
+  printf("OFS=%s\n", OFS)                   # output field separator
+  printf("ORS=%s\n", ORS)                   # output record separator
+  printf("RS=%s\n", RS)                     # input record separator
+  printf("RT=%s\n", RT)                     # record terminator
+  printf("RSTART=%s\n", RSTART)             # written by match()
+  printf("RLENTH=%s\n", RLENGTH)            # written by match()
+  printf("SUBSEP=%s\n", SUBSEP)             # array index separator `\034`
+  printf("SYMTAB[\"out\"]=%s\n", SYMTAB["out"]) # all global variables
+  printf("FUNCTAB[1]=%s\n", FUNCTAB[1])         # all user defined functions
+  printf("PROCINFO[\"pid\"]=%s\n", PROCINFO["pid"])   # process id
+  printf("PROCINFO[\"ppid\"]=%s\n", PROCINFO["ppid"]) # process parent id
+  printf("PROCINFO[\"strftime\"]=%s\n", PROCINFO["strftime"]) # time format
+  printf("PROCINFO[\"FS\"]=%s\n", PROCINFO["FS"])             # field separator
 
-  # print file
+  # II.19) Print file with shell command
+  print "\n-----II.19-------"
   file = "./file_in_1.txt"
   print "file: " file
   system("cat " file)
-  print "-----155-------\n"
-  while ((getline<file) > 0) {print;}
-  close(file) #always close to be able to read again
-  print "-----158-------\n"
+
+  # II.20) Print file with `getline`
+  print "\n-----II.20-------"
+  while ((getline<file) > 0) {      # boilerplate code to read lines from file
+    print;                          # per default `print` prints line
+  } 
+  close(file)                       # always close file to be able to read again
   
-  # add file to process and print it
-  file_new = "file_in_2.txt"
+  # II.21) Add file to process and print it
+  print "\n-----II.21-------"
+  file_new = "file_in_2.txt"        # assign new file to read
   print "file: " file_new
-  {ARGV[ARGC] = file_new ; ARGC++}
+  {ARGV[ARGC] = file_new ; ARGC++}  # add new file to awk's internal variable 
   while ((getline<file_new) > 0) {print}
-  close(file) #always close to be able to read again
-  print "-----166-------\n"
+  close(file)                       #always close to be able to read again
   
-  # read whole file, substitute lines, and print to another file
-  file_in = "./file_in_1.txt"
-  file_out = "./file_out_1.txt"
-  while ((getline line < file_in) > 0) {
-   regex="l.{3}4"
-   replacement="repl"
-   target_string=line
-   gsub(regex, replacement, target_string)
+  # II.22) Read whole file, substitute lines, and print to another file
+  print "\n-----II.22-------"
+  file_in = "./file_in_1.txt"                # assign file to read from
+  file_out = "./file_out_1.txt"              # assign file to write to
+  while ((getline line < file_in) > 0) {     # read line from file
+   regex="l.{3}4"                            # regex to be applied
+   replacement="repl"                        # matched part to be replace with
+   target_string=line                        # string to be substituted
+   gsub(regex, replacement, target_string)   # substitution of matched part
    printf "print: " target_string "\nto file: " file_out "\n"
-   printf ("%s\n",target_string) >> file_out
+   printf ("%s\n",target_string) >> file_out # boilerplate code to append
   }
-  print "-----179-------\n"
   
-  # counter
-  counterx = "x"
-  counter = "100"
+  # II.23) Counter variable to see what happens in READ FILE block 
+  print "\n-----II.23-------"
+  counterx = "x"               # string variable
+  counter = "100"              # integer variable
   print counterx "\n" counter
-  print "-----185-------\n"
 }
-# end of BEGIN block
+# II) end of BEGIN block
 
 
-# begin of FILE block 1
+# III) begin of READ FILE block 1
 {
-  # counter
-  counterx=counterx+1
-  counter=counter+1
-  print "-----195-------------------------------------------------------\n"
+  # III.1) Own counter to count loops, loops go over all READ FILE blocks
+  print "\n---III.1-------------------------------------------------------"
+  counterx=counterx+1           # new variable starts with 1
+  counter=counter+1             # old variable goes on with 101
   printf("counterx=%d\n", counterx)
   printf("counter=%d\n", counter)
   printf("line=%s\n", $0)
-  print "-----198-------------------------------------------------------\n"
+  print "-----III.1-------------------------------------------------------\n"
 
-  # skip a line in each file
+  # III.2) Skip line X in each read input file
+  print "\n-----III.2-------"
   print "skip line if FNR is 1; FNR= " FNR
   if (FNR == 1){print ">>>>>>>>>>skipped FNR==1" ;next}
-  print "-----203-------\n"
 
-  # skip a line, but this time all files are seen as only one big file
+  # III.3) Skip a line X, all files are seen as only one big file
+  print "\n-----III.3-------"
   print "skip line if NR is 6; NR= " NR
   if (NR == 6){print ">>>>>>>>>>>skipped NR==6" ;next}
-  print "-----208-------\n"
   
-  # skip file
+  # III.4) Skip input file X
+  print "\n-----III.4-------"
   print "skip file if FNR is 4 in ARGV[2]; FNR= " FNR
   print "ARGV[ARGIND]= " ARGV[ARGIND]
   print "ARGV[2]= " ARGV[2]
   if ( (FNR == 4) && (ARGV[2] == FILENAME) ) {
     print ">>>>>>>>>>>>>skipped FILE 2 after FNR==3" ;nextfile
   }
-  print "-----217-------\n"
   
-  # print system variables
-  printf("FILENAME=%s\n", FILENAME)
-  printf("ARGV[ARGC-1]=%s\n", ARGV[ARGC-1])
-  printf("ARGC=%s\n", ARGC)
-  printf("ARGIND=%s\n", ARGIND)
-  printf("FNR=%s\n", FNR)
-  printf("FS=%s\n", FS)
-  printf("NF=%s\n", NF)
-  printf("NR=%s\n", NR)
-  printf("OFS=%s\n", OFS)
-  printf("ORS=%s\n", ORS)
-  printf("RS=%s\n", RS)
-  printf("RT=%s\n", RT)
-  printf("RSTART=%s\n", RSTART)
-  printf("RLENTH=%s\n", RLENGTH)
-  printf("SUBSEP=%s\n", SUBSEP)
-  printf("SYMTAB[\"out\"]=%s\n", SYMTAB["out"])
-  printf("FUNCTAB[0]=%s\n", FUNCTAB[0])
-  printf("PROCINFO[\"pid\"]=%s\n", PROCINFO["pid"])
-  printf("PROCINFO[\"ppid\"]=%s\n", PROCINFO["ppid"])
-  printf("PROCINFO[\"strftime\"]=%s\n", PROCINFO["strftime"])
-  printf("PROCINFO[\"FS\"]=%s\n", PROCINFO["FS"])
-  print "-----241-------\n"
+  # III.5) Print awk's internal variables
+  print "\n-----III.5-------"
+  printf("FILENAME=%s\n", FILENAME)         # current file read
+  printf("ARGV[ARGC-1]=%s\n", ARGV[ARGC-1]) # contains all files to be read
+  printf("ARGC=%s\n", ARGC)                 # size of ARGV
+  printf("ARGIND=%s\n", ARGIND)             # iterator of ARGV
+  printf("FNR=%s\n", FNR)                   # line number of file
+  printf("FS=%s\n", FS)                     # field separator
+  printf("NF=%s\n", NF)                     # number of fields in current line
+  printf("NR=%s\n", NR)                     # line number over all files
+  printf("OFS=%s\n", OFS)                   # output field separator
+  printf("ORS=%s\n", ORS)                   # output record separator
+  printf("RS=%s\n", RS)                     # input record separator
+  printf("RT=%s\n", RT)                     # record terminator
+  printf("RSTART=%s\n", RSTART)             # written by match()
+  printf("RLENTH=%s\n", RLENGTH)            # written by match()
+  printf("SUBSEP=%s\n", SUBSEP)             # array index separator `\034`
+  printf("SYMTAB[\"out\"]=%s\n", SYMTAB["out"]) # all global variables
+  printf("FUNCTAB[1]=%s\n", FUNCTAB[1])         # all user defined functions
+  printf("PROCINFO[\"pid\"]=%s\n", PROCINFO["pid"])   # process id
+  printf("PROCINFO[\"ppid\"]=%s\n", PROCINFO["ppid"]) # process parent id
+  printf("PROCINFO[\"strftime\"]=%s\n", PROCINFO["strftime"]) # time format
+  printf("PROCINFO[\"FS\"]=%s\n", PROCINFO["FS"])             # field separator
   
-  # apply a filter with `if`
-  # put the regex on right hand side
+  # III.6) Apply a filter with `if` (put the regex on right hand side)
+  print "\n-----III.6-------"
   printf ("prev_line_2=%s\n", prev_line_2)
-  if(prev_line_2 !~ /l...2/ ) {
+  if(prev_line_2 !~ /l...2/ ) {              # `!~` if no match, `~` if match 
     printf("$0=%s\nP1=%s\nP2=%s\nP3=%s\n", $0, prev_line_1, prev_line_2, prev_line_3)
   } 
-  print "-----249-------\n"
   
-  # sum up column e
+  # III.7) Sum up field X
+  print "\n-----III.7-------"
   sum_col_4 += $4
   printf("sum_col_4=%d\n", sum_col_4)
-  print "-----254-------\n"
 
-  # get a string and make a substitution on the string
+  # III.8) Get a string and make a substitution on the string
+  print "\n-----III.8-------"
   regex="l.{3}2"
   replacement="repl"
   target_string=$0
-  gsub(regex, replacement, target_string)
+  gsub(regex, replacement, target_string)                 # target_string written
   print "$0: " $0
   printf("target_string=%s\n", target_string)
-  print "-----263-------\n"
 
-  # get a string and make a substitution on the string
-  regex="l.{3}2"
+  # III.9) Get a string and make a substitution on the string
+  print "\n-----III.9-------"
+  regex="l.{3}2"                   # `.{3}` three arbitrary symbols
   replacement="repl"
-  option="g"
+  option="g"                       # replace global, i.e. all matches in string
   target_string=$0
-  result = gensub(regex, replacement, option, target_string)
+  result = gensub(regex, replacement, option, target_string) # target_string read
   print "$0: " $0
   printf("target_string=%s\nresult=%s\n", target_string, result)
-  print "-----273-------\n"
 
-  # make a change to a line and write to another file
-  file_out= "./out_1_"FILENAME
+  # III.10) Make a change to a line and write to another file
+  print "\n-----III.10-------"
+  file_out= "./out_1_"FILENAME                     # assign file to write to
   printf ("write %s to %s \n", result, file_out)
-  printf ("%s\n",result) >> file_out
-  print "-----278-------\n"
+  printf ("%s\n",result) >> file_out               # append line to file
 
-  # print file
-  file = "./file_in_1.txt"
+  # III.11) Print file
+  print "\n-----III.11-------"
+  file = "./file_in_1.txt"                         # assign file to read from 
   print "file: " file
-  system("cat " file)
-  print "-----284-------\n"
+  system("cat " file)                              # `cat` shell command
   
-
 }
-# end of FILE block 1
+# end of READ FILE block 1
 
 
-# begin of FILE block 2
+# IV) begin of READ FILE block 2
 { 
-  # print some infos
-  printf("NR=%s\n", NR)
-  printf("counter=%d\n", counter)
-  print "-----297-------\n"
+  # IV.1) Infos show: new block but still same loop, same variable values
+  print "\n-----IV.1-------"
+  printf("NR=%s\n", NR)                 
+  printf("counter=%d\n", counter)       
   
-
-  # build a memory of previous field
-  # fill associative array (= dict = hash table)
-  { lines[$2]+=$4  }
+  # IV.2) Build a memory of previous field: fill associative array
+  print "\n-----IV.2-------"
+  { lines[$2]+=$4  }     # field 2 as key, field 4 as value
   { for (line in lines) print line, lines[line] }
-  print "-----303-------\n"
   
-
-  # build a memory of previous lines
+  # IV.3) Build a memory of previous lines: assign to variables (or ass. array)
+  print "\n-----IV.3-------"
   prev_line_3 = prev_line_2
   prev_line_2 = prev_line_1
   prev_line_1 = $0 
   printf("$0=%s\nP1=%s\nP2=%s\nP3=%s\n", $0, prev_line_1, prev_line_2, prev_line_3)
-  print "-----313-------\n"
 
 }
-# end of FILE block 2
+# IV) end of READ FILE block 2
 
-# begin of END block
+
+# V) begin of END block
 END{
  
-  # print associative array from FILE block 2 
+  # V.1) Print associative array from FILE block 2 
+  print "\n-----V.1-------"
   { for (line in lines) print line, lines[line] }
-  print "-----323-------\n"
   
-  # print some bye bye message
-  print "\n\nend script" 
-  print "-----327-------\n"
+  # V.2) Print some bye bye message
+  print "\n-----V.2-------"
+  print "end script" 
+
 }
-# end of END block
+# V)end of END block
+

@@ -1,8 +1,88 @@
 <h1 align="center"> qool-awk-loop.wiki </h1>
-<h2 align="center"> Learn 'AWK' Programming-Language from example </h2>
-coming soon
+<h2 align="center"> Learn Gnu 'AWK' Programming-Language from example </h2>
 
 
+
+### 💖 Welcome Dear Friend!  
+> You are visiting the qoolixiloop **AWK Wiki**. Please read on, if you like to find out, how you can profit from it.  
+> Enjoy!  
+> :sparkles:
+
+
+### ⏳ TL;DR 
+> Usually, **Gnu AWK** is only one of many programming languages Linux professionals use. Especially, if it is used only from time to time, switching to it again is easy, if one either has an eidetic memory or a good example script at one's fingertips. Please click the button below to see the learning objectives of my example script, presented on this web page.  
+>
+> <details>
+> <summary> 📖  show me the learning objective of this web page </summary>
+> ⏳
+>
+> #### What the script is used for and what can be learned from it
+>
+> For someone searching the internet to find useful AWK code, it might come as a big surprise, that one single AWK scipt is enough to cover everything. Wherever my web search engine led me, I found a myriad of overly smart one-liners, able to solve one narrowly defined problem.  
+>
+> If there is one single most important take away from this web page, it might be the fact, that Gnu AWK is one of the best high level languages to process files.  
+>
+> Good, then I would suggest to take a look at the learning objective  in the image below. Each line will be a folded subsection in the tutorial, that can be opend to see the source code as well as the output it is generating.
+
+> In order to be able to use the Browser's search functionality, I also added the whole script in text form.  
+>
+> ![learning objectives][1]
+>
+> ⏳
+> </details>
+>
+
+
+### 📚 The Bash Script
+>
+> #### A) The Content of the Tutorial
+>
+> <details>
+> <summary>📖  A) show me the content of the tutorial </summary>
+> 📚
+>
+> Each learning objective shown in the image below is one folded subsection in the tutorial. Each subsection contains an image with syntax highlighting as well as its output, or outputs if it is part of the loop in the READ FILE block. Before we start, I following three paragraphs give a good summary of Gnu AWK's main components and architecture.
+>
+> Being part of the C-family, Gnu AWK has the same flow control structures for branching and looping as all other high level languages. It's main data structure is an associative array, what is known as dictionary in Python, hash map in Java and can even be used like a Matrix in Matlab. Other features are extended Regex, very strong string manipulation tools, calculator with floating point arithmetic, many useful internal variables, user defined functions and two different ways to call shell commands.  
+>
+> Extremely useful is the AWK's architecture with its BEGIN, READ FILE and END blocks. The READ FILE block has an implicit loop, that reads line by line and file by file of those files given as command line arguments as well as additional files added within the script. At any moment, in all of the three block types one can read from and write to any file, regardless of whether the file was mentioned as a command line argument. With `next` and `nextfile` one can interrupt the further processing of one line or one file at any moment. One can also build a memory of already parsed lines or fields, by storing them in variables or in an associative array. 
+>
+> All of these tools can be used to build any kind of finite state machine, that is needed to process the files. In one of my Bash tutorials, I used AWK to parse Bash scripts and extract help and documentation information, like module, function or task descriptions. Run with the Bash interpreter AWK can also easily be fed with Shell variables. In this tutorial here, not the Bash, but the AWK interpreter is called with the shebang `#!/usr/bin/awk -f`.
+> 
+>
+> ![learning objectives][1]
+> ![script read from write to files][2]
+>
+> 📚
+> </details>
+>
+>
+> #### B) The whole Script in text form
+>
+> <details>
+> <summary>📖  B) show me the whole script in text form </summary>
+> 📚
+>
+> ```awk
+> ```
+>
+> 📚
+> </details>
+
+
+### 🌎 Links
+> Please click the button below, if you would like to navigate to another page of this repository.
+> <details>
+> <summary> 📖 click me to see the links </summary>
+> 🌎 
+>
+> [AWK Code: Scripts to download][301]  
+> [AWK Wiki: Home][302]  
+> [AWK Wiki: AWK script to learn from example][304]  
+> [AWK Wiki: AWK Cheet-Sheet][303]  
+>
+> 🌎 
+> </details>
 
 
 
@@ -71,7 +151,7 @@ coming soon
 </p>
 
 ------------------------
-qoolixiloop, 23. Nov. 2018  
+qoolixiloop, 12. Dec. 2018  
 
 
 
@@ -116,7 +196,7 @@ qoolixiloop, 23. Nov. 2018
 [//]: # (github.com links of all other 'Wiki: pages.md')
 
 [303]: https://github.com/qoolixiloop/qool-awk-loop/wiki/awk-cheet-sheet
-[304]: https://github.com/qoolixiloop/qool-awk-loop/wiki/bash-script-with-awk-to-learn-from-example
+[304]: https://github.com/qoolixiloop/qool-awk-loop/wiki/big-awk-script-to-learn-from-example
 [403]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-script-to-learn-from-example
 [404]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-script-template
 [405]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-scripting-cheetsheet
