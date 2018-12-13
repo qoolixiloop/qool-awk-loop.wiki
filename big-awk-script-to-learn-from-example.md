@@ -228,7 +228,7 @@
 >
 >
 > <details>
-> <summary>📖  B-II.13) Make a multi dimensional array (indexed with default separator \034 as 1\0341) </summary>
+> <summary>📖  B-II.13) Make a multi dimensional array  </summary>
 > 🌒
 >
 > ![a][102130] pictures/CII.13(0).png
@@ -1081,10 +1081,10 @@ qoolixiloop, 13. Dec. 2018
 
 [//]: # (links only needed for 'qool-tmux-loop.wiki')
 
-[1]: the-gnu-awk-tutorial
-[2]: the-content-of-this-tutorial
-[3]: the-awk-script
-[4]: the-whole-awk-script-in-text-form
+[1]: #-the-gnu-awk-tutorial
+[2]: #a-the-content-of-this-tutorial
+[3]: #b-the-awk-script
+[4]: #c-the-whole-awk-script-in-text-form
 
 [100001]: pictures/C1.png
 [100002]: pictures/C2.png
