@@ -523,15 +523,17 @@
 > <summary>📖  B-III.3) Skip a line X, all files are seen as only one big file </summary>
 > 🌕
 >
-> ![a][103030] pictures/CIII.3(0).png
+>
+>
+> ![a][103030]  
 >
 > *output:*  
-> ![a][193031] pictures/III.3(1).png
-> ![a][193032] pictures/III.3(2).png
-> ![a][193033] pictures/III.3(3).png
-> ![a][193035] pictures/III.3(5).png
-> ![a][193036] pictures/III.3(6).png
-> ![a][193037] pictures/III.3(7).png
+> ![a][193031]  
+> ![a][193032]  
+> ![a][193033]  
+> ![a][193035]  
+> ![a][193036]  
+> ![a][193037]  
 >
 > 🌕
 > </details>
@@ -541,14 +543,16 @@
 > <summary>📖  B-III.4) Skip input file X </summary>
 > 🌕
 >
-> ![a][103040] pictures/CIII.4(0).png
+>
+>
+> ![a][103040]  
 >
 > *output:*  
-> ![a][193041] pictures/III.4(1).png
-> ![a][193042] pictures/III.4(2).png
-> ![a][193043] pictures/III.4(3).png
-> ![a][193046] pictures/III.4(6).png
-> ![a][193047] pictures/III.4(7).png
+> ![a][193041]  
+> ![a][193042]  
+> ![a][193043]  
+> ![a][193046]  
+> ![a][193047]  
 >
 > 🌕
 > </details>
@@ -558,13 +562,15 @@
 > <summary>📖  B-III.5) Print awk's internal variables </summary>
 > 🌕
 >
-> ![a][103050] pictures/CIII.5(0).png
+>
+>
+> ![a][103050]  
 >
 > *output:*  
-> ![a][193051] pictures/III.5(1).png
-> ![a][193052] pictures/III.5(2).png
-> ![a][193053] pictures/III.5(3).png
-> ![a][193056] pictures/III.5(6).png
+> ![a][193051]  
+> ![a][193052]  
+> ![a][193053]  
+> ![a][193056]  
 >
 > 🌕
 > </details>
@@ -574,13 +580,15 @@
 > <summary>📖  B-III.6) Apply a filter with `if` (put the regex on right hand side)</summary>
 > 🌕
 >
-> ![a][103060] pictures/CIII.6(0).png
+>
+>
+> ![a][103060]  
 >
 > *output:*  
-> ![a][193061] pictures/III.6(1).png
-> ![a][193062] pictures/III.6(2).png
-> ![a][193063] pictures/III.6(3).png
-> ![a][193066] pictures/III.6(6).png
+> ![a][193061]  
+> ![a][193062]  
+> ![a][193063]  
+> ![a][193066]  
 >
 > 🌕
 > </details>
@@ -590,13 +598,15 @@
 > <summary>📖  B-III.7) Sum up field X </summary>
 > 🌕
 >
-> ![a][103070] pictures/CIII.7(0).png
+>
+>
+> ![a][103070]  
 >
 > *output:*  
-> ![a][193071] pictures/III.7(1).png
-> ![a][193072] pictures/III.7(2).png
-> ![a][193073] pictures/III.7(3).png
-> ![a][193076] pictures/III.7(6).png
+> ![a][193071]  
+> ![a][193072]  
+> ![a][193073]  
+> ![a][193076]  
 >
 > 🌕
 > </details>
@@ -606,13 +616,15 @@
 > <summary>📖  B-III.8) Get a string and make a substitution on the string with `gsub` </summary>
 > 🌕
 >
-> ![a][103080] pictures/CIII.8(0).png
+>
+>
+> ![a][103080]  
 >
 > *output:*  
-> ![a][193081] pictures/III.8(1).png
-> ![a][193082] pictures/III.8(2).png
-> ![a][193083] pictures/III.8(3).png
-> ![a][193086] pictures/III.8(6).png
+> ![a][193081]  
+> ![a][193082]  
+> ![a][193083]  
+> ![a][193086]  
 >
 > 🌕
 > </details>
@@ -622,13 +634,15 @@
 > <summary>📖  B-III.9) Get a string and make a substitution on the string with `gensub` </summary>
 > 🌕
 >
-> ![a][103090] pictures/CIII.9(0).png
+>
+>
+> ![a][103090]  
 >
 > *output:*  
-> ![a][193091] pictures/III.9(1).png
-> ![a][193092] pictures/III.9(2).png
-> ![a][193093] pictures/III.9(3).png
-> ![a][193096] pictures/III.9(6).png
+> ![a][193091]  
+> ![a][193092]  
+> ![a][193093]  
+> ![a][193096]  
 >
 > 🌕
 > </details>
@@ -638,13 +652,15 @@
 > <summary>📖  B-III.10) Make a change to a line and write to another file with `>>` </summary>
 > 🌕
 >
-> ![a][103100] pictures/CIII.10(0).png
+>
+>
+> ![a][103100]  
 >
 > *output:*  
-> ![a][193101] pictures/III.10(1).png
-> ![a][193102] pictures/III.10(2).png
-> ![a][193103] pictures/III.10(3).png
-> ![a][193106] pictures/III.10(6).png
+> ![a][193101]  
+> ![a][193102]  
+> ![a][193103]  
+> ![a][193106]  
 >
 > 🌕
 > </details>
@@ -654,13 +670,15 @@
 > <summary>📖  B-III.11) Print file with `cat` </summary>
 > 🌕
 >
-> ![a][103110] pictures/CIII.11(0).png
+>
+>
+> ![a][103110]  
 >
 > *output:*  
-> ![a][193111] pictures/III.11(1).png
-> ![a][193112] pictures/III.11(2).png
-> ![a][193113] pictures/III.11(3).png
-> ![a][193116] pictures/III.11(6).png
+> ![a][193111]  
+> ![a][193112]  
+> ![a][193113]  
+> ![a][193116]  
 >
 > 🌕
 > </details>
@@ -675,13 +693,15 @@
 > <summary>📖  B-IV.1) Infos to show, that same loop, same variable values from prev. block </summary>
 > 🌕
 >
-> ![a][104010] pictures/CIV.1(0).png
+>
+>
+> ![a][104010]  
 >
 > *output:*  
-> ![a][194011] pictures/IV.1(1).png
-> ![a][194012] pictures/IV.1(2).png
-> ![a][194013] pictures/IV.1(3).png
-> ![a][194016] pictures/IV.1(6).png
+> ![a][194011]  
+> ![a][194012]  
+> ![a][194013]  
+> ![a][194016]  
 >
 > 🌕
 > </details>
@@ -691,13 +711,15 @@
 > <summary>📖  B-IV.2) Build a memory of previous fields by filling associative array </summary>
 > 🌕
 >
-> ![a][104020] pictures/CIV.2(0).png
+>
+>
+> ![a][104020]  
 >
 > *output:*  
-> ![a][194021] pictures/IV.2(1).png
-> ![a][194022] pictures/IV.2(2).png
-> ![a][194023] pictures/IV.2(3).png
-> ![a][194026] pictures/IV.2(6).png
+> ![a][194021]  
+> ![a][194022]  
+> ![a][194023]  
+> ![a][194026]  
 >
 > 🌕
 > </details>
@@ -707,13 +729,15 @@
 > <summary>📖  B-IV.3) Build a memory of previous lines by assigning to variables </summary>
 > 🌕
 >
-> ![a][104030] pictures/CIV.3(0).png
+>
+>
+> ![a][104030]  
 >
 > *output:*  
-> ![a][194031] pictures/IV.3(1).png
-> ![a][194032] pictures/IV.3(2).png
-> ![a][194033] pictures/IV.3(3).png
-> ![a][194036] pictures/IV.3(6).png
+> ![a][194031]  
+> ![a][194032]  
+> ![a][194033]  
+> ![a][194036]  
 >
 > 🌕
 > </details>
@@ -727,10 +751,12 @@
 > <summary>📖  B-V.1) Print associative array from FILE block 2  </summary>
 > 🌘
 >
-> ![a][105010] pictures/CV.1(0).png
+>
+>
+> ![a][105010]  
 >
 > *output:*  
-> ![a][195017] pictures/V.1(7).png
+> ![a][195017]  
 >
 > 🌘
 > </details>
@@ -740,10 +766,12 @@
 > <summary>📖  B-V.2) Print some footer message </summary>
 > 🌘
 >
-> ![a][105020] pictures/CV.2(0).png
+>
+>
+> ![a][105020]  
 >
 > *output:*  
-> ![a][195027] pictures/V.2(7).png
+> ![a][195027]  
 >
 > 🌘
 > </details>
