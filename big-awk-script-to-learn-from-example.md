@@ -471,27 +471,46 @@
 > <summary>📖  B-III.1) Own counter to count loops, loops go over all READ FILE blocks </summary>
 > 🌕
 >
-> Here we have a lot of information. By looking at the first output image, we see that the two counter variables, defined in the BEGIN block are handled differently. The variable `counterx` is reused to point to a new interger object initialized with `0`, while the variable `counter` is used as defined before in the BEGIN block.  
+> This is the first example within the first READ FILE block and it provides us with a few details about AWK's architecture.  
 >
-> Images two and three show the two input files, whose names are stored in the ARGV[] variable, and which are read line by line. Both files hold four lines each, which makes eight lines in total. The output shows eight images, one for each iteration and line read. As can be seen in the first image on line 261 the current line is stored in the internal variable `$0`.  
+>By looking at the first output image, we see that the two counter variables, defined in the BEGIN block are handled differently. The variable `counterx`, to which I assigned a string character, is reused to point to a new integer object initialized with `0`, while the variable `counter`, to which I assigned a string number, is used as defined before in the BEGIN block.  
 >
-> Just to be clear, the loop goes through the whole READ FILE block. The variable `$0` holds the same input file line, from script line 255 of this subsection to script line 371 of subsection B-IV.3.  
+> The images two and three show the two input files, whose names are stored in the ARGV[] variable, and which are going to be read line by line. Both files hold four lines each, which makes eight lines in total. The output shows eight images, one for each iteration and line read. As can be seen in the first image on line 261 the current line is stored in the internal variable `$0`.  
 >
-> ![a][103010]  
+> Just to be clear, the loop goes through the whole READ FILE block. The variable `$0` holds the same input file line, from script line 255 of this subsection to script line 371 of subsection B-IV.3). 
 >
-> input files:  
-> ![a][50]  
-> ![a][51]  
+>In this as well as in each of the following examples, the output images are show together with the infomation, to which iteration step it belongs. This is necessary, becaus in the following three examples, we will se how to terminate the loop for a certain input line or input file, jump directly to start of the loop at script line 255 and go on with the next input line or the next input file.  
+>
+> ![code][103010]  
+>
+> *input files:*  
+> ![input file 1][50]  
+> ![input file 2][51]  
 >
 > *output:*  
-> ![a][193010]  
-> ![a][193011]  
-> ![a][193012]  
-> ![a][193013]  
-> ![a][193014]  
-> ![a][193015]  
-> ![a][193016]  
-> ![a][193017]  
+> *iteration 1*  
+> ![output at iteration 1][193010]  
+>
+> *iteration 2*  
+> ![output at iteration 2][193011]  
+>
+> *iteration 3*  
+> ![output at iteration 3][193012]  
+>
+> *iteration 4*  
+> ![output at iteration 4][193013]  
+>
+> *iteration 5*  
+> ![output at iteration 5][193014]  
+>
+> *iteration 6*  
+> ![output at iteration 6][193015]  
+>
+> *iteration 7*  
+> ![output at iteration 7][193016]  
+>
+> *iteration 8*  
+> ![output at iteration 8][193017]  
 >
 > 🌕
 > </details>
@@ -501,19 +520,38 @@
 > <summary>📖  B-III.2) Skip line X in each read input file </summary>
 > 🌕
 >
-> This and the following two subsections show, how to skip lines and files, as soon as a certain condition is fulfilled. This is equivalent to a `continue` statement in a for- or while loop, which interrupts execution of the current iteration and jumps to the top of the loop, increasing the iterator by one. 
+> This and the following two subsections show, how to skip input lines or whole input files, as soon as a certain condition is fulfilled. This is equivalent to a `continue` statement in a for- or while loop. It interrupts the execution of the current iteration, jumps to the top of the loop, increases the iterator by one and loads either the next input line or the first line of the next input file into the internal variable `$0`.  
 >
-> ![a][103020]  
+> As we can see in the images of the output at iteration 1 and at iteration 5, the condition at code line 267 is fulfilled, which checks, whether the currently loaded line is the first line of the currently loaded file. This is useful, e.g., to skip table headers. The execution of the currently loaded line is immediately terminated. This is done with the `next` statement.
+>
+> AWK has two internal variable to count iterations. `FNR` is set to 1, with each new input file that is loaded. `NR` on the other hand is set to 1, when the first input file is loaded and the counter increased which every new line. With `NR` all input files together seem to be only one big input file.
+>
+> ![code][103020]  
 >
 > *output:*  
-> ![a][193020]  
-> ![a][193021]  
-> ![a][193022]  
-> ![a][193023]  
-> ![a][193024]  
-> ![a][193025]  
-> ![a][193026]  
-> ![a][193027]  
+> *iteration 1*  
+> ![output at iteration 1][193020]  
+>
+> *iteration 2*  
+> ![output at iteration 2][193021]  
+>
+> *iteration 3*  
+> ![output at iteration 3][193022]  
+>
+> *iteration 4*  
+> ![output at iteration 4][193023]  
+>
+> *iteration 5*  
+> ![output at iteration 5][193024]  
+>
+> *iteration 6*  
+> ![output at iteration 6][193025]  
+>
+> *iteration 7*  
+> ![output at iteration 7][193026]  
+>
+> *iteration 8*  
+> ![output at iteration 8][193027]  
 >
 > 🌕
 > </details>
@@ -523,17 +561,31 @@
 > <summary>📖  B-III.3) Skip a line X, all files are seen as only one big file </summary>
 > 🌕
 >
+> In this example, the internal variable `NR` is used in the condition to be checked. As can be see in line 272, if the input line counter `NR` is set to 6, which is the case, when the 6th line is loaded, the condition becomes true. Similar to what was shown in the last example, the `next` statement terminates the iteration step and the programm jumps to code line 255, seen in subsection B-III.1)
 >
+> By looking at the output, we also notice, that iteration 1 and 5 indeed never reach the block of code shown in the image below.
 >
-> ![a][103030]  
+> ![code][103030]  
 >
 > *output:*  
-> ![a][193031]  
-> ![a][193032]  
-> ![a][193033]  
-> ![a][193035]  
-> ![a][193036]  
-> ![a][193037]  
+>
+> *iteration 2*  
+> ![output at iteration 2][193031]  
+>
+> *iteration 3*  
+> ![output at iteration 3][193032]  
+>
+> *iteration 4*  
+> ![output at iteration 4][193033]  
+>
+> *iteration 6*  
+> ![output at iteration 6][193035]  
+>
+> *iteration 7*  
+> ![output at iteration 7][193036]  
+>
+> *iteration 8*  
+> ![output at iteration 8][193037]  
 >
 > 🌕
 > </details>
@@ -545,14 +597,24 @@
 >
 >
 >
-> ![a][103040]  
+> ![code][103040]  
 >
 > *output:*  
-> ![a][193041]  
-> ![a][193042]  
-> ![a][193043]  
-> ![a][193046]  
-> ![a][193047]  
+>
+> *iteration 2*  
+> ![output at iteration 2][193041]  
+>
+> *iteration 3*  
+> ![output at iteration 3][193042]  
+>
+> *iteration 4*  
+> ![output at iteration 4][193043]  
+>
+> *iteration 7*  
+> ![output at iteration 7][193046]  
+>
+> *iteration 8*  
+> ![output at iteration 8][193047]  
 >
 > 🌕
 > </details>
@@ -564,13 +626,21 @@
 >
 >
 >
-> ![a][103050]  
+> ![code][103050]  
 >
 > *output:*  
-> ![a][193051]  
-> ![a][193052]  
-> ![a][193053]  
-> ![a][193056]  
+>
+> *iteration 2*  
+> ![output at iteration 2][193051]  
+>
+> *iteration 3*  
+> ![output at iteration 3][193052]  
+>
+> *iteration 4*  
+> ![output at iteration 4][193053]  
+>
+> *iteration 7*  
+> ![output at iteration 7][193056]  
 >
 > 🌕
 > </details>
@@ -582,13 +652,20 @@
 >
 >
 >
-> ![a][103060]  
+> ![code][103060]  
 >
 > *output:*  
-> ![a][193061]  
-> ![a][193062]  
-> ![a][193063]  
-> ![a][193066]  
+> *iteration 2*  
+> ![output at iteration 2][193061]  
+>
+> *iteration 3*  
+> ![output at iteration 3][193062]  
+>
+> *iteration 4*  
+> ![output at iteration 4][193063]  
+>
+> *iteration 7*  
+> ![output at iteration 7][193066]  
 >
 > 🌕
 > </details>
@@ -600,13 +677,20 @@
 >
 >
 >
-> ![a][103070]  
+> ![code][103070]  
 >
 > *output:*  
-> ![a][193071]  
-> ![a][193072]  
-> ![a][193073]  
-> ![a][193076]  
+> *iteration 2*  
+> ![output at iteration 2][193071]  
+>
+> *iteration 3*  
+> ![output at iteration 3][193072]  
+>
+> *iteration 4*  
+> ![output at iteration 4][193073]  
+>
+> *iteration 7*  
+> ![output at iteration 7][193076]  
 >
 > 🌕
 > </details>
@@ -618,13 +702,20 @@
 >
 >
 >
-> ![a][103080]  
+> ![code][103080]  
 >
 > *output:*  
-> ![a][193081]  
-> ![a][193082]  
-> ![a][193083]  
-> ![a][193086]  
+> *iteration 2*  
+> ![output at iteration 2][193081]  
+>
+> *iteration 3*  
+> ![output at iteration 3][193082]  
+>
+> *iteration 4*  
+> ![output at iteration 4][193083]  
+>
+> *iteration 7*  
+> ![output at iteration 7][193086]  
 >
 > 🌕
 > </details>
@@ -636,13 +727,20 @@
 >
 >
 >
-> ![a][103090]  
+> ![code][103090]  
 >
 > *output:*  
-> ![a][193091]  
-> ![a][193092]  
-> ![a][193093]  
-> ![a][193096]  
+> *iteration 2*  
+> ![output at iteration 2][193091]  
+>
+> *iteration 3*  
+> ![output at iteration 3][193092]  
+>
+> *iteration 4*  
+> ![output at iteration 4][193093]  
+>
+> *iteration 7*  
+> ![output at iteration 7][193096]  
 >
 > 🌕
 > </details>
@@ -654,13 +752,20 @@
 >
 >
 >
-> ![a][103100]  
+> ![code][103100]  
 >
 > *output:*  
-> ![a][193101]  
-> ![a][193102]  
-> ![a][193103]  
-> ![a][193106]  
+> *iteration 2*  
+> ![output at iteration 2][193101]  
+>
+> *iteration 3*  
+> ![output at iteration 3][193102]  
+>
+> *iteration 4*  
+> ![output at iteration 4][193103]  
+>
+> *iteration 7*  
+> ![output at iteration 7][193106]  
 >
 > 🌕
 > </details>
@@ -672,13 +777,20 @@
 >
 >
 >
-> ![a][103110]  
+> ![code][103110]  
 >
 > *output:*  
-> ![a][193111]  
-> ![a][193112]  
-> ![a][193113]  
-> ![a][193116]  
+> *iteration 2*  
+> ![output at iteration 2][193111]  
+>
+> *iteration 3*  
+> ![output at iteration 3][193112]  
+>
+> *iteration 4*  
+> ![output at iteration 4][193113]  
+>
+> *iteration 7*  
+> ![output at iteration 7][193116]  
 >
 > 🌕
 > </details>
@@ -695,13 +807,20 @@
 >
 >
 >
-> ![a][104010]  
+> ![code][104010]  
 >
 > *output:*  
-> ![a][194011]  
-> ![a][194012]  
-> ![a][194013]  
-> ![a][194016]  
+> *iteration 2*  
+> ![output at iteration 2][194011]  
+>
+> *iteration 3*  
+> ![output at iteration 3][194012]  
+>
+> *iteration 4*  
+> ![output at iteration 4][194013]  
+>
+> *iteration 7*  
+> ![output at iteration 7][194016]  
 >
 > 🌕
 > </details>
@@ -713,13 +832,20 @@
 >
 >
 >
-> ![a][104020]  
+> ![code][104020]  
 >
 > *output:*  
-> ![a][194021]  
-> ![a][194022]  
-> ![a][194023]  
-> ![a][194026]  
+> *iteration 2*  
+> ![output at iteration 2][194021]  
+>
+> *iteration 3*  
+> ![output at iteration 3][194022]  
+>
+> *iteration 4*  
+> ![output at iteration 4][194023]  
+>
+> *iteration 7*  
+> ![output at iteration 7][194026]  
 >
 > 🌕
 > </details>
@@ -731,13 +857,20 @@
 >
 >
 >
-> ![a][104030]  
+> ![code][104030]  
 >
 > *output:*  
-> ![a][194031]  
-> ![a][194032]  
-> ![a][194033]  
-> ![a][194036]  
+> *iteration 2*  
+> ![output at iteration 2][194031]  
+>
+> *iteration 3*  
+> ![output at iteration 3][194032]  
+>
+> *iteration 4*  
+> ![output at iteration 4][194033]  
+>
+> *iteration 5*  
+> ![output at iteration 7][194036]  
 >
 > 🌕
 > </details>
@@ -753,10 +886,11 @@
 >
 >
 >
-> ![a][105010]  
+> ![code][105010]  
 >
 > *output:*  
-> ![a][195017]  
+> *after iteration 8*
+> ![output after iteration 8][195017]  
 >
 > 🌘
 > </details>
@@ -768,10 +902,11 @@
 >
 >
 >
-> ![a][105020]  
+> ![code][105020]  
 >
 > *output:*  
-> ![a][195027]  
+> *after iteration 8*
+> ![output after iteration 8][195027]  
 >
 > 🌘
 > </details>
