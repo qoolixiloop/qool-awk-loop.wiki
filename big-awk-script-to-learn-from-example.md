@@ -10,18 +10,18 @@
 
 
 ### ⏳ TL;DR 
-> Usually, **Gnu AWK** is only one of many programming languages Linux professionals use. Especially, if it is used only from time to time, switching to it again is easy, if one either has an eidetic memory or a good example script at one's fingertips. Please click the button below to see the learning objectives of my example script, presented on this web page.  
+> Usually, **Gnu AWK** is only one of many programming languages Linux professionals work with. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good example script at one's fingertips. Either way, you might be interested to see the learning objectives of my example script, presented on this web page.  
 >
 > <details>
 > <summary> 📖  show me the learning objectives of this web page </summary>
 > ⏳
 >
-> #### What the script is used for and what can be learned from it
-> For someone, who is usually browsing the internet to find useful AWK code, it might come as a big surprise, that one single AWK scipt is enough to cover everything, this language has to offer. Wherever my web search engine led me, I found a myriad of overly smart one-liners, able to solve one narrowly defined problem.  
+> #### What the AWK script is used for and what can be learned from it
+> For someone, who is usually browsing the internet to find useful AWK code, it might come as a big surprise, that one single AWK script is enough to cover nearly everything, this language has to offer. Wherever my web search engine led me in my quest for answers, I found a myriad of overly smart one-liners, able to solve one narrowly defined problem.  
 >
-> If there is one single most important take away from this web page, it might be the fact, that Gnu AWK is one of the, if not THE, best high level languages to process files.  
+> If there is one single most important take away from this web page, it might be the fact, that Gnu AWK is one of the, if not THE, best high level languages to process files. That being said, I assume you are already curious to find out more about AWK.  
 >
-> Good, then I would suggest to take a look at the learning objectives in the image of the next section [The GNU AWK Tutorial][1], subsection [A) The Content of this Tutorial][2]. Each line will be a folded subsection of subsection [B) The AWK Script][3], that can be opend, to see the source code as well as the output it is generating.  
+> I would therefore suggest to take a look at the topics in the next section [The GNU AWK Tutorial][1], subsection [A) The Content of this Tutorial][2]. The main part of the tutorial is in [B) The AWK Script][3] and has the exact same structure, as the AWK code I see in my Vim IDE. Each block of code is in a folded subsection, that can be opened. By clicking a button, a nice syntax highlighted image of the source code appears as well as the outputs it is generating.  
 >
 > In order to be able to use the Browser's search functionality, I also added a subsection [C) The whole AWK Script in text form][4].  
 >
@@ -38,7 +38,7 @@
 > <summary>📖  A) show me the content of the tutorial </summary>
 > 📚
 >
-> Each learning objective shown in the image below is one folded subsection in the tutorial. Each subsection contains an image with syntax highlighting as well as its output, or outputs, if it is part of the loop in the READ FILE block. Before we start, I added the following three paragraphs, which  give a good summary of Gnu AWK's main components and architecture.
+> Each topic or learning objective shown in the images below is one folded subsection in the tutorial. Each subsection contains an image with syntax highlighting as well as its output, or outputs, if it is part of the loop in the READ FILE block. Before you start, I suggest you read the following three paragraphs, which  give a good summary of Gnu AWK's main components and architecture.
 >
 > Being part of the C-family, Gnu AWK has the same flow control structures for branching and looping as all other high level languages. Its main data structure is an associative array, what is known as dictionary in Python, hash map in Java and can even be used like a Matrix in Matlab. Other features are extended Regex, very strong string manipulation tools, calculations with floating point arithmetic, many useful internal variables, user defined functions and two different ways to call shell commands.  
 >
@@ -46,12 +46,14 @@
 >
 > All of these tools can be used to build any kind of finite state machine, that is needed to process the files. In one of my Bash tutorials, I used AWK to parse Bash scripts and extract help- and documentation information, like module-, function-, or task descriptions. Run with the Bash interpreter, AWK can also easily be fed with Shell variables. In this tutorial here, not the Bash, but the AWK interpreter is called on a file with `.awk` ending and  with the shebang `#!/usr/bin/awk -f`.  
 >
-> ![learning objectives][100001]
-> ![learning objectives][100002]
-> ![learning objectives][100003]
-> ![learning objectives][100004]
-> ![learning objectives][100005]
-> ![learning objectives][100006]
+> ![a][100001] pictures/C1.png  
+> ![a][100002] pictures/C2.png  
+> ![a][100003] pictures/C3.png  
+> ![a][100004] pictures/C4.png  
+> ![a][100005] pictures/C5.png  
+> ![a][100006] pictures/C6.png  
+>
+> The next subsection [B) THE AWK Script][3] is the main part of this tutorial, in which the code and its outputs are presented.
 >
 > 📚
 > </details>
@@ -65,18 +67,34 @@
 >
 >
 >
-> *Script Documentation*  
+> *Script's Table of Content*  
 > <details>
-> <summary>📖  B) Comments / Learning Objectives  </summary>
+> <summary>📖  B) Block descriptions and and its contents  </summary>
 > 🌑
 >
-> ![a][100001] pictures/C1.png
-> ![a][100002] pictures/C2.png
-> ![a][100003] pictures/C3.png
-> ![a][100004] pictures/C4.png
-> ![a][100005] pictures/C5.png
-> ![a][100006] pictures/C6.png
+> These are the first lines of the script. On line 5, it shows how I called the script from a shell command line, in order to produce the outputs presented in the next subsection.  
 >
+> ![learning objectives][100001]  
+>
+> AWK allows to define own functions. This first block contains one simple example covering the essentials one needs to know, to be able to write own functions.  
+>
+> ![learning objectives][100002]  
+>
+> The BEGIN block is a multi purpose block, without the implicit loop over the lines of the files, which is a specialty of the READ FILE blocks, shown in the subsequent images. But that does not mean, there is anything one cannot do inside the BEGIN block. In fact, this part of AWK's architecture behaves much like a script in Python, Bash, or VBA. It can be used for all the tasks listed in the image below and demonstrated in the next subsection.  
+>
+> ![learning objectives][100003]  
+>
+> This block, which I termed READ FILE block 1, is an AWK speciality. It has an implicit loop over all lines of the file. Even though, by default, a line is what ends with a newline `\n`, this can easily be changed, by changing the value of the record separator 'RS`. The image below shows the topics covered by this block.  
+>
+> ![learning objectives][100004]  
+>
+> The purpose of this additional READ FILE block 2 is mainly to demonstrate, that the loop does not make halt at the end of the first READ FILE block. In fact, to nicely structure the code, one can add as many as needed. The image below shows the tasks I placed into this block.
+>
+> ![learning objectives][100005]
+>
+> The END block is executed directly after the loop within the READ FILE blocks is completed or the loop is terminated before reading all lines or all files. Since one of the main purposes of AWK is to parse huge log files and extract infomation into human readable reports, the END block can, e.g., be used to add a footer or some summary information.
+>
+> ![learning objectives][100006]
 >
 > 🌑
 > </details>
@@ -86,8 +104,10 @@
 > <details>
 > <summary>📖  B-I.1) User defined function `myfunc()` </summary>
 > 🌑
+> 
+> This is the place, where user defined functions can be defined. The function below just takes some arguments prints them and returns a message.  
 >
-> ![a][100101] pictures/CI.1.png
+> ![a][100101]
 >
 > 🌑
 > </details>
@@ -99,8 +119,10 @@
 > <summary>📖  B-II.1) Print some header message   </summary>
 > 🌒
 >
-> ![a][102010] pictures/CII.1(0).png
-> ![a][192010] pictures/II.1(0).png
+> ![a][102010]..
+>
+> *output:*  
+> ![a][192010]..
 >
 > 🌒
 > </details>
@@ -110,8 +132,10 @@
 > <summary>📖  B-II.2) Call an external command without control over output </summary>
 > 🌒
 >
-> ![a][102020] pictures/CII.2(0).png
-> ![a][192020] pictures/II.2(0).png
+> ![a][102020]  
+>
+> *output:*  
+> ![a][192020]  
 >
 > 🌒
 > </details>
@@ -122,6 +146,8 @@
 > 🌒
 >
 > ![a][102030] pictures/CII.3(0).png
+>
+> *output:*  
 > ![a][192030] pictures/II.3(0).png
 >
 > 🌒
@@ -133,6 +159,8 @@
 > 🌒
 >
 > ![a][102040] pictures/CII.4(0).png
+>
+> *output:*  
 > ![a][192040] pictures/II.4(0).png
 >
 > 🌒
@@ -144,6 +172,8 @@
 > 🌒
 >
 > ![a][102050] pictures/CII.5(0).png
+>
+> *output:*  
 > ![a][192050] pictures/II.5(0).png
 >
 > 🌒
@@ -155,6 +185,8 @@
 > 🌒
 >
 > ![a][102060] pictures/CII.6(0).png
+>
+> *output:*  
 > ![a][192060] pictures/II.6(0).png
 >
 > 🌒
@@ -166,6 +198,8 @@
 > 🌒
 >
 > ![a][102070] pictures/CII.7(0).png
+>
+> *output:*  
 > ![a][192070] pictures/II.7(0).png
 >
 > 🌒
@@ -177,6 +211,8 @@
 > 🌒
 >
 > ![a][102080] pictures/CII.8(0).png
+>
+> *output:*  
 > ![a][192080] pictures/II.8(0).png
 >
 > 🌒
@@ -188,6 +224,8 @@
 > 🌒
 >
 > ![a][102090] pictures/CII.9(0).png
+>
+> *output:*  
 > ![a][192090] pictures/II.9(0).png
 >
 > 🌒
@@ -199,6 +237,8 @@
 > 🌒
 >
 > ![a][102100] pictures/CII.10(0).png
+>
+> *output:*  
 > ![a][192100] pictures/II.10(0).png
 >
 > 🌒
@@ -210,6 +250,8 @@
 > 🌒
 >
 > ![a][102110] pictures/CII.11(0).png
+>
+> *output:*  
 > ![a][192110] pictures/II.11(0).png
 >
 > 🌒
@@ -221,6 +263,8 @@
 > 🌒
 >
 > ![a][102120] pictures/CII.12(0).png
+>
+> *output:*  
 > ![a][192120] pictures/II.12(0).png
 >
 > 🌒
@@ -232,6 +276,8 @@
 > 🌒
 >
 > ![a][102130] pictures/CII.13(0).png
+>
+> *output:*  
 > ![a][192130] pictures/II.13(0).png
 >
 > 🌒
@@ -243,6 +289,8 @@
 > 🌒
 >
 > ![a][102140] pictures/CII.14(0).png
+>
+> *output:*  
 > ![a][192140] pictures/II.14(0).png
 >
 > 🌒
@@ -254,6 +302,8 @@
 > 🌒
 >
 > ![a][102150] pictures/CII.15(0).png
+>
+> *output:*  
 > ![a][192150] pictures/II.15(0).png
 >
 > 🌒
@@ -265,6 +315,8 @@
 > 🌒
 >
 > ![a][102160] pictures/CII.16(0).png
+>
+> *output:*  
 > ![a][192160] pictures/II.16(0).png
 >
 > 🌒
@@ -276,6 +328,8 @@
 > 🌒
 >
 > ![a][102170] pictures/CII.17(0).png
+>
+> *output:*  
 > ![a][192170] pictures/II.17(0).png
 >
 > 🌒
@@ -287,6 +341,8 @@
 > 🌒
 >
 > ![a][102180] pictures/CII.18(0).png
+>
+> *output:*  
 > ![a][192180] pictures/II.18(0).png
 >
 > 🌒
@@ -298,6 +354,8 @@
 > 🌒
 >
 > ![a][102190] pictures/CII.19(0).png
+>
+> *output:*  
 > ![a][192190] pictures/II.19(0).png
 >
 > 🌒
@@ -309,6 +367,8 @@
 > 🌒
 >
 > ![a][102200] pictures/CII.20(0).png
+>
+> *output:*  
 > ![a][192200] pictures/II.20(0).png
 >
 > 🌒
@@ -320,6 +380,8 @@
 > 🌒
 >
 > ![a][102210] pictures/CII.21(0).png
+>
+> *output:*  
 > ![a][192210] pictures/II.21(0).png
 >
 > 🌒
@@ -331,6 +393,8 @@
 > 🌒
 >
 > ![a][102220] pictures/CII.22(0).png
+>
+> *output:*  
 > ![a][192220] pictures/II.22(0).png
 >
 > 🌒
@@ -342,6 +406,8 @@
 > 🌒
 >
 > ![a][102230] pictures/CII.23(0).png
+>
+> *output:*  
 > ![a][192230] pictures/II.23(0).png
 >
 > 🌒
@@ -358,6 +424,8 @@
 > 🌕
 >
 > ![a][103010] pictures/CIII.1(0).png
+>
+> *output:*  
 > ![a][193010] pictures/III.1(0).png
 > ![a][193011] pictures/III.1(1).png
 > ![a][193012] pictures/III.1(2).png
@@ -376,6 +444,8 @@
 > 🌕
 >
 > ![a][103020] pictures/CIII.2(0).png
+>
+> *output:*  
 > ![a][193020] pictures/III.2(0).png
 > ![a][193021] pictures/III.2(1).png
 > ![a][193022] pictures/III.2(2).png
@@ -394,6 +464,8 @@
 > 🌕
 >
 > ![a][103030] pictures/CIII.3(0).png
+>
+> *output:*  
 > ![a][193031] pictures/III.3(1).png
 > ![a][193032] pictures/III.3(2).png
 > ![a][193033] pictures/III.3(3).png
@@ -410,6 +482,8 @@
 > 🌕
 >
 > ![a][103040] pictures/CIII.4(0).png
+>
+> *output:*  
 > ![a][193041] pictures/III.4(1).png
 > ![a][193042] pictures/III.4(2).png
 > ![a][193043] pictures/III.4(3).png
@@ -425,6 +499,8 @@
 > 🌕
 >
 > ![a][103050] pictures/CIII.5(0).png
+>
+> *output:*  
 > ![a][193051] pictures/III.5(1).png
 > ![a][193052] pictures/III.5(2).png
 > ![a][193053] pictures/III.5(3).png
@@ -439,6 +515,8 @@
 > 🌕
 >
 > ![a][103060] pictures/CIII.6(0).png
+>
+> *output:*  
 > ![a][193061] pictures/III.6(1).png
 > ![a][193062] pictures/III.6(2).png
 > ![a][193063] pictures/III.6(3).png
@@ -453,6 +531,8 @@
 > 🌕
 >
 > ![a][103070] pictures/CIII.7(0).png
+>
+> *output:*  
 > ![a][193071] pictures/III.7(1).png
 > ![a][193072] pictures/III.7(2).png
 > ![a][193073] pictures/III.7(3).png
@@ -467,6 +547,8 @@
 > 🌕
 >
 > ![a][103080] pictures/CIII.8(0).png
+>
+> *output:*  
 > ![a][193081] pictures/III.8(1).png
 > ![a][193082] pictures/III.8(2).png
 > ![a][193083] pictures/III.8(3).png
@@ -481,6 +563,8 @@
 > 🌕
 >
 > ![a][103090] pictures/CIII.9(0).png
+>
+> *output:*  
 > ![a][193091] pictures/III.9(1).png
 > ![a][193092] pictures/III.9(2).png
 > ![a][193093] pictures/III.9(3).png
@@ -495,6 +579,8 @@
 > 🌕
 >
 > ![a][103100] pictures/CIII.10(0).png
+>
+> *output:*  
 > ![a][193101] pictures/III.10(1).png
 > ![a][193102] pictures/III.10(2).png
 > ![a][193103] pictures/III.10(3).png
@@ -509,6 +595,8 @@
 > 🌕
 >
 > ![a][103110] pictures/CIII.11(0).png
+>
+> *output:*  
 > ![a][193111] pictures/III.11(1).png
 > ![a][193112] pictures/III.11(2).png
 > ![a][193113] pictures/III.11(3).png
@@ -528,6 +616,8 @@
 > 🌕
 >
 > ![a][104010] pictures/CIV.1(0).png
+>
+> *output:*  
 > ![a][194011] pictures/IV.1(1).png
 > ![a][194012] pictures/IV.1(2).png
 > ![a][194013] pictures/IV.1(3).png
@@ -542,6 +632,8 @@
 > 🌕
 >
 > ![a][104020] pictures/CIV.2(0).png
+>
+> *output:*  
 > ![a][194021] pictures/IV.2(1).png
 > ![a][194022] pictures/IV.2(2).png
 > ![a][194023] pictures/IV.2(3).png
@@ -556,6 +648,8 @@
 > 🌕
 >
 > ![a][104030] pictures/CIV.3(0).png
+>
+> *output:*  
 > ![a][194031] pictures/IV.3(1).png
 > ![a][194032] pictures/IV.3(2).png
 > ![a][194033] pictures/IV.3(3).png
@@ -574,6 +668,8 @@
 > 🌘
 >
 > ![a][105010] pictures/CV.1(0).png
+>
+> *output:*  
 > ![a][195017] pictures/V.1(7).png
 >
 > 🌘
@@ -585,6 +681,8 @@
 > 🌘
 >
 > ![a][105020] pictures/CV.2(0).png
+>
+> *output:*  
 > ![a][195027] pictures/V.2(7).png
 >
 > 🌘
