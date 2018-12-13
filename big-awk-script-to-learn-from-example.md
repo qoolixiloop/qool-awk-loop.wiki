@@ -22,7 +22,7 @@
 >
 > If there is one single most important take away from this web page, it might be the fact, that Gnu AWK is one of the best high level languages to process files.  
 >
-> Good, then I would suggest to take a look at the learning objective  in the image below. Each line will be a folded subsection in the tutorial, that can be opend to see the source code as well as the output it is generating.
+> Good, then I would suggest to take a look at the learning objective in the image below. Each line will be a folded subsection in the tutorial, that can be opend to see the source code as well as the output it is generating.
 
 > In order to be able to use the Browser's search functionality, I also added the whole script in text form.  
 >
@@ -41,14 +41,13 @@
 > <summary>📖  A) show me the content of the tutorial </summary>
 > 📚
 >
-> Each learning objective shown in the image below is one folded subsection in the tutorial. Each subsection contains an image with syntax highlighting as well as its output, or outputs if it is part of the loop in the READ FILE block. Before we start, I following three paragraphs give a good summary of Gnu AWK's main components and architecture.
+> Each learning objective shown in the image below is one folded subsection in the tutorial. Each subsection contains an image with syntax highlighting as well as its output, or outputs, if it is part of the loop in the READ FILE block. Before we start, I added the following three paragraphs, which  give a good summary of Gnu AWK's main components and architecture.
 >
-> Being part of the C-family, Gnu AWK has the same flow control structures for branching and looping as all other high level languages. It's main data structure is an associative array, what is known as dictionary in Python, hash map in Java and can even be used like a Matrix in Matlab. Other features are extended Regex, very strong string manipulation tools, calculator with floating point arithmetic, many useful internal variables, user defined functions and two different ways to call shell commands.  
+> Being part of the C-family, Gnu AWK has the same flow control structures for branching and looping as all other high level languages. Its main data structure is an associative array, what is known as dictionary in Python, hash map in Java and can even be used like a Matrix in Matlab. Other features are extended Regex, very strong string manipulation tools, calculations with floating point arithmetic, many useful internal variables, user defined functions and two different ways to call shell commands.  
 >
-> Extremely useful is the AWK's architecture with its BEGIN, READ FILE and END blocks. The READ FILE block has an implicit loop, that reads line by line and file by file of those files given as command line arguments as well as additional files added within the script. At any moment, in all of the three block types one can read from and write to any file, regardless of whether the file was mentioned as a command line argument. With `next` and `nextfile` one can interrupt the further processing of one line or one file at any moment. One can also build a memory of already parsed lines or fields, by storing them in variables or in an associative array. 
+> Extremely useful is AWK's architecture with its BEGIN-, READ FILE- and END-blocks. The READ FILE block-has an implicit loop, that reads line by line and file by file of those files given as command line arguments as well as additional files, added to the list of files to be processed within the script. At any moment, in all of the three block types one can read from and write to any readable or writable file, regardless of whether the file was mentioned as a command line argument or not. With `next` and `nextfile` one can interrupt the further processing of one line or one file at any moment. One can also build a memory of already parsed lines or fields, by storing them in variables or in an associative array.  
 >
-> All of these tools can be used to build any kind of finite state machine, that is needed to process the files. In one of my Bash tutorials, I used AWK to parse Bash scripts and extract help and documentation information, like module, function or task descriptions. Run with the Bash interpreter AWK can also easily be fed with Shell variables. In this tutorial here, not the Bash, but the AWK interpreter is called with the shebang `#!/usr/bin/awk -f`.
-> 
+> All of these tools can be used to build any kind of finite state machine, that is needed to process the files. In one of my Bash tutorials, I used AWK to parse Bash scripts and extract help- and documentation information, like module-, function-, or task descriptions. Run with the Bash interpreter, AWK can also easily be fed with Shell variables. In this tutorial here, not the Bash, but the AWK interpreter is called on a file with `.awk` ending and  with the shebang `#!/usr/bin/awk -f`.  
 >
 > ![learning objectives][1]
 > ![script read from write to files][2]
@@ -83,12 +82,6 @@
 >
 > 🌎 
 > </details>
-
-
-
-
-
-
 
 
 ### 💻 About me
@@ -157,6 +150,50 @@ qoolixiloop, 12. Dec. 2018
 
 
 [//]: # (links only needed for 'qool-tmux-loop.wiki')
+
+[100001]: pictures/C1.png
+[100002]: pictures/C2.png
+[100003]: pictures/C3.png
+[100101]: pictures/CI.1.png
+[102010]: pictures/CII.1(0).png
+[102020]: pictures/CII.2(0).png
+[102030]: pictures/CII.3(0).png
+[102040]: pictures/CII.4(0).png
+[102050]: pictures/CII.5(0).png
+[102060]: pictures/CII.6(0).png
+[102070]: pictures/CII.7(0).png
+[102080]: pictures/CII.8(0).png
+[102090]: pictures/CII.9(0).png
+[102100]: pictures/CII.10(0).png
+[102110]: pictures/CII.11(0).png
+[102120]: pictures/CII.12(0).png
+[102130]: pictures/CII.13(0).png
+[102130]: pictures/CII.14(0).png
+[102150]: pictures/CII.15(0).png
+[102160]: pictures/CII.16(0).png
+[102170]: pictures/CII.17(0).png
+[102180]: pictures/CII.18(0).png
+[102190]: pictures/CII.19(0).png
+[102200]: pictures/CII.20(0).png
+[102210]: pictures/CII.21(0).png
+[102220]: pictures/CII.22(0).png
+[102230]: pictures/CII.23(0).png
+[103010]: pictures/CIII.1(0).png
+[103020]: pictures/CIII.2(0).png
+[103030]: pictures/CIII.3(0).png
+[103040]: pictures/CIII.4(0).png
+[103050]: pictures/CIII.5(0).png
+[103060]: pictures/CIII.6(0).png
+[103070]: pictures/CIII.7(0).png
+[103080]: pictures/CIII.8(0).png
+[103090]: pictures/CIII.9(0).png
+[103100]: pictures/CIII.10(0).png
+[103110]: pictures/CIII.11(0).png
+[104010]: pictures/CIV.1(0).png
+[104020]: pictures/CIV.2(0).png
+[104030]: pictures/CIV.3(0).png
+[105010]: pictures/CV.1(0).png
+[105020]: pictures/CV.2(0).png
 
 
 [//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')
