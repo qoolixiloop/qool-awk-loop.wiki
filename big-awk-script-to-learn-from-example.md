@@ -17,25 +17,22 @@
 > ⏳
 >
 > #### What the script is used for and what can be learned from it
+> For someone searching the internet to find useful AWK code, it might come as a big surprise, that one single AWK scipt is enough to cover everything, this language has to offer. Wherever my web search engine led me, I found a myriad of overly smart one-liners, able to solve one narrowly defined problem.  
 >
-> For someone searching the internet to find useful AWK code, it might come as a big surprise, that one single AWK scipt is enough to cover everything. Wherever my web search engine led me, I found a myriad of overly smart one-liners, able to solve one narrowly defined problem.  
+> If there is one single most important take away from this web page, it might be the fact, that Gnu AWK is one of the, if not THE, best high level languages to process files.  
 >
-> If there is one single most important take away from this web page, it might be the fact, that Gnu AWK is one of the best high level languages to process files.  
+> Good, then I would suggest to take a look at the learning objective in the image of the next section [The GNU AWK Tutorial][1], subsection [A) The Content of this Tutorial][2]. Each line will be a folded subsection of subsection [B) The AWK Script][3], that can be opend to see the source code as well as the output it is generating.  
 >
-> Good, then I would suggest to take a look at the learning objective in the image below. Each line will be a folded subsection in the tutorial, that can be opend to see the source code as well as the output it is generating.
-
-> In order to be able to use the Browser's search functionality, I also added the whole script in text form.  
->
-> ![learning objectives][1]
+> In order to be able to use the Browser's search functionality, I also added a subsection [C) The whole AWK Script in text form][4].  
 >
 > ⏳
 > </details>
 >
 
 
-### 📚 The Bash Script
+### 📚 The GNU AWK Tutorial
 >
-> #### A) The Content of the Tutorial
+> #### A) The Content of this Tutorial
 >
 > <details>
 > <summary>📖  A) show me the content of the tutorial </summary>
@@ -50,13 +47,535 @@
 > All of these tools can be used to build any kind of finite state machine, that is needed to process the files. In one of my Bash tutorials, I used AWK to parse Bash scripts and extract help- and documentation information, like module-, function-, or task descriptions. Run with the Bash interpreter, AWK can also easily be fed with Shell variables. In this tutorial here, not the Bash, but the AWK interpreter is called on a file with `.awk` ending and  with the shebang `#!/usr/bin/awk -f`.  
 >
 > ![learning objectives][1]
-> ![script read from write to files][2]
+> ![learning objectives][1]
+> ![learning objectives][1]
 >
 > 📚
 > </details>
 >
 >
-> #### B) The whole Script in text form
+> #### B) The AWK Script
+>
+> <details>
+> <summary>📖  B) please click to open the tutorial  </summary>
+> 📚
+>
+>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌑
+>
+> [100001]: pictures/C1.png
+> [100002]: pictures/C2.png
+> [100003]: pictures/C3.png
+>
+> 🌑
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌑
+>
+> [100101]: pictures/CI.1.png
+>
+> 🌑
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102010]: pictures/CII.1(0).png
+> [192010]: pictures/II.1(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102020]: pictures/CII.2(0).png
+> [192020]: pictures/II.2(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102030]: pictures/CII.3(0).png
+> [192030]: pictures/II.3(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102040]: pictures/CII.4(0).png
+> [192040]: pictures/II.4(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102050]: pictures/CII.5(0).png
+> [192050]: pictures/II.5(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102060]: pictures/CII.6(0).png
+> [192060]: pictures/II.6(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102070]: pictures/CII.7(0).png
+> [192070]: pictures/II.7(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102080]: pictures/CII.8(0).png
+> [192080]: pictures/II.8(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102090]: pictures/CII.9(0).png
+> [192090]: pictures/II.9(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102100]: pictures/CII.10(0).png
+> [192100]: pictures/II.10(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102110]: pictures/CII.11(0).png
+> [192110]: pictures/II.11(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102120]: pictures/CII.12(0).png
+> [192120]: pictures/II.12(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102130]: pictures/CII.13(0).png
+> [192130]: pictures/II.13(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102140]: pictures/CII.14(0).png
+> [192140]: pictures/II.14(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102150]: pictures/CII.15(0).png
+> [192150]: pictures/II.15(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102160]: pictures/CII.16(0).png
+> [192160]: pictures/II.16(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102170]: pictures/CII.17(0).png
+> [192170]: pictures/II.17(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102180]: pictures/CII.18(0).png
+> [192180]: pictures/II.18(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102190]: pictures/CII.19(0).png
+> [192190]: pictures/II.19(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102200]: pictures/CII.20(0).png
+> [192200]: pictures/II.20(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102210]: pictures/CII.21(0).png
+> [192210]: pictures/II.21(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102220]: pictures/CII.22(0).png
+> [192220]: pictures/II.22(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌒
+>
+> [102230]: pictures/CII.23(0).png
+> [192230]: pictures/II.23(0).png
+>
+> 🌒
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌕
+>
+> [103010]: pictures/CIII.1(0).png
+> [193010]: pictures/III.1(0).png
+> [193011]: pictures/III.1(1).png
+> [193012]: pictures/III.1(2).png
+> [193013]: pictures/III.1(3).png
+> [193014]: pictures/III.1(4).png
+> [193015]: pictures/III.1(5).png
+> [193016]: pictures/III.1(6).png
+> [193017]: pictures/III.1(7).png
+>
+> 🌕
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌕
+>
+> [103020]: pictures/CIII.2(0).png
+> [193020]: pictures/III.2(0).png
+> [193021]: pictures/III.2(1).png
+> [193022]: pictures/III.2(2).png
+> [193023]: pictures/III.2(3).png
+> [193024]: pictures/III.2(4).png
+> [193025]: pictures/III.2(5).png
+> [193026]: pictures/III.2(6).png
+> [193027]: pictures/III.2(7).png
+>
+> 🌕
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌕
+>
+> [103030]: pictures/CIII.3(0).png
+> [193031]: pictures/III.3(1).png
+> [193032]: pictures/III.3(2).png
+> [193033]: pictures/III.3(3).png
+> [193035]: pictures/III.3(5).png
+> [193036]: pictures/III.3(6).png
+> [193037]: pictures/III.3(7).png
+>
+> 🌕
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌕
+>
+> [103040]: pictures/CIII.4(0).png
+> [193041]: pictures/III.4(1).png
+> [193042]: pictures/III.4(2).png
+> [193043]: pictures/III.4(3).png
+> [193046]: pictures/III.4(6).png
+> [193047]: pictures/III.4(7).png
+>
+> 🌕
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌕
+>
+> [103050]: pictures/CIII.5(0).png
+> [193051]: pictures/III.5(1).png
+> [193052]: pictures/III.5(2).png
+> [193053]: pictures/III.5(3).png
+> [193056]: pictures/III.5(6).png
+>
+> 🌕
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌕
+>
+> [103060]: pictures/CIII.6(0).png
+> [193061]: pictures/III.6(1).png
+> [193062]: pictures/III.6(2).png
+> [193063]: pictures/III.6(3).png
+> [193066]: pictures/III.6(6).png
+>
+> 🌕
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌕
+>
+> [103070]: pictures/CIII.7(0).png
+> [193071]: pictures/III.7(1).png
+> [193072]: pictures/III.7(2).png
+> [193073]: pictures/III.7(3).png
+> [193076]: pictures/III.7(6).png
+>
+> 🌕
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌕
+>
+> [103080]: pictures/CIII.8(0).png
+> [193081]: pictures/III.8(1).png
+> [193082]: pictures/III.8(2).png
+> [193083]: pictures/III.8(3).png
+> [193086]: pictures/III.8(6).png
+>
+> 🌕
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌕
+>
+> [103090]: pictures/CIII.9(0).png
+> [193091]: pictures/III.9(1).png
+> [193092]: pictures/III.9(2).png
+> [193093]: pictures/III.9(3).png
+> [193096]: pictures/III.9(6).png
+>
+> 🌕
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌕
+>
+> [103100]: pictures/CIII.10(0).png
+> [193101]: pictures/III.10(1).png
+> [193102]: pictures/III.10(2).png
+> [193103]: pictures/III.10(3).png
+> [193106]: pictures/III.10(6).png
+>
+> 🌕
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌕
+>
+> [103110]: pictures/CIII.11(0).png
+> [193111]: pictures/III.11(1).png
+> [193112]: pictures/III.11(2).png
+> [193113]: pictures/III.11(3).png
+> [193116]: pictures/III.11(6).png
+>
+> 🌕
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌕
+>
+> [104010]: pictures/CIV.1(0).png
+> [194011]: pictures/IV.1(1).png
+> [194012]: pictures/IV.1(2).png
+> [194013]: pictures/IV.1(3).png
+> [194016]: pictures/IV.1(6).png
+>
+> 🌕
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌕
+>
+> [104020]: pictures/CIV.2(0).png
+> [194021]: pictures/IV.2(1).png
+> [194022]: pictures/IV.2(2).png
+> [194023]: pictures/IV.2(3).png
+> [194026]: pictures/IV.2(6).png
+>
+> 🌕
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌕
+>
+> [104030]: pictures/CIV.3(0).png
+> [194031]: pictures/IV.3(1).png
+> [194032]: pictures/IV.3(2).png
+> [194033]: pictures/IV.3(3).png
+> [194036]: pictures/IV.3(6).png
+>
+> 🌕
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌘
+>
+> [105010]: pictures/CV.1(0).png
+> [195017]: pictures/V.1(7).png
+>
+> 🌘
+> </details>
+>
+>
+> <details>
+> <summary>📖  B) abc  </summary>
+> 🌘
+>
+> [105020]: pictures/CV.2(0).png
+> [195027]: pictures/V.2(7).png
+>
+> 🌘
+> </details>
+>
+>
+>
+>
+>
+>
+>
+> 📚
+> </details>
+>
+> #### C) The whole AWK Script in text form
 >
 > <details>
 > <summary>📖  B) show me the whole script in text form </summary>
@@ -151,49 +670,146 @@ qoolixiloop, 12. Dec. 2018
 
 [//]: # (links only needed for 'qool-tmux-loop.wiki')
 
+[1]: the-gnu-awk-tutorial
+[2]: the-content-of-this-tutorial
+[3]: the-awk-script
+[4]: the-whole-awk-script-in-text-form
+
 [100001]: pictures/C1.png
 [100002]: pictures/C2.png
 [100003]: pictures/C3.png
 [100101]: pictures/CI.1.png
 [102010]: pictures/CII.1(0).png
+[192010]: pictures/II.1(0).png
 [102020]: pictures/CII.2(0).png
+[192020]: pictures/II.2(0).png
 [102030]: pictures/CII.3(0).png
+[192030]: pictures/II.3(0).png
 [102040]: pictures/CII.4(0).png
+[192040]: pictures/II.4(0).png
 [102050]: pictures/CII.5(0).png
+[192050]: pictures/II.5(0).png
 [102060]: pictures/CII.6(0).png
+[192060]: pictures/II.6(0).png
 [102070]: pictures/CII.7(0).png
+[192070]: pictures/II.7(0).png
 [102080]: pictures/CII.8(0).png
+[192080]: pictures/II.8(0).png
 [102090]: pictures/CII.9(0).png
+[192090]: pictures/II.9(0).png
 [102100]: pictures/CII.10(0).png
+[192100]: pictures/II.10(0).png
 [102110]: pictures/CII.11(0).png
+[192110]: pictures/II.11(0).png
 [102120]: pictures/CII.12(0).png
+[192120]: pictures/II.12(0).png
 [102130]: pictures/CII.13(0).png
-[102130]: pictures/CII.14(0).png
+[192130]: pictures/II.13(0).png
+[102140]: pictures/CII.14(0).png
+[192140]: pictures/II.14(0).png
 [102150]: pictures/CII.15(0).png
+[192150]: pictures/II.15(0).png
 [102160]: pictures/CII.16(0).png
+[192160]: pictures/II.16(0).png
 [102170]: pictures/CII.17(0).png
+[192170]: pictures/II.17(0).png
 [102180]: pictures/CII.18(0).png
+[192180]: pictures/II.18(0).png
 [102190]: pictures/CII.19(0).png
+[192190]: pictures/II.19(0).png
 [102200]: pictures/CII.20(0).png
+[192200]: pictures/II.20(0).png
 [102210]: pictures/CII.21(0).png
+[192210]: pictures/II.21(0).png
 [102220]: pictures/CII.22(0).png
+[192220]: pictures/II.22(0).png
 [102230]: pictures/CII.23(0).png
+[192230]: pictures/II.23(0).png
 [103010]: pictures/CIII.1(0).png
+[193010]: pictures/III.1(0).png
+[193011]: pictures/III.1(1).png
+[193012]: pictures/III.1(2).png
+[193013]: pictures/III.1(3).png
+[193014]: pictures/III.1(4).png
+[193015]: pictures/III.1(5).png
+[193016]: pictures/III.1(6).png
+[193017]: pictures/III.1(7).png
 [103020]: pictures/CIII.2(0).png
+[193020]: pictures/III.2(0).png
+[193021]: pictures/III.2(1).png
+[193022]: pictures/III.2(2).png
+[193023]: pictures/III.2(3).png
+[193024]: pictures/III.2(4).png
+[193025]: pictures/III.2(5).png
+[193026]: pictures/III.2(6).png
+[193027]: pictures/III.2(7).png
 [103030]: pictures/CIII.3(0).png
+[193031]: pictures/III.3(1).png
+[193032]: pictures/III.3(2).png
+[193033]: pictures/III.3(3).png
+[193035]: pictures/III.3(5).png
+[193036]: pictures/III.3(6).png
+[193037]: pictures/III.3(7).png
 [103040]: pictures/CIII.4(0).png
+[193041]: pictures/III.4(1).png
+[193042]: pictures/III.4(2).png
+[193043]: pictures/III.4(3).png
+[193046]: pictures/III.4(6).png
+[193047]: pictures/III.4(7).png
 [103050]: pictures/CIII.5(0).png
+[193051]: pictures/III.5(1).png
+[193052]: pictures/III.5(2).png
+[193053]: pictures/III.5(3).png
+[193056]: pictures/III.5(6).png
 [103060]: pictures/CIII.6(0).png
+[193061]: pictures/III.6(1).png
+[193062]: pictures/III.6(2).png
+[193063]: pictures/III.6(3).png
+[193066]: pictures/III.6(6).png
 [103070]: pictures/CIII.7(0).png
+[193071]: pictures/III.7(1).png
+[193072]: pictures/III.7(2).png
+[193073]: pictures/III.7(3).png
+[193076]: pictures/III.7(6).png
 [103080]: pictures/CIII.8(0).png
+[193081]: pictures/III.8(1).png
+[193082]: pictures/III.8(2).png
+[193083]: pictures/III.8(3).png
+[193086]: pictures/III.8(6).png
 [103090]: pictures/CIII.9(0).png
+[193091]: pictures/III.9(1).png
+[193092]: pictures/III.9(2).png
+[193093]: pictures/III.9(3).png
+[193096]: pictures/III.9(6).png
 [103100]: pictures/CIII.10(0).png
+[193101]: pictures/III.10(1).png
+[193102]: pictures/III.10(2).png
+[193103]: pictures/III.10(3).png
+[193106]: pictures/III.10(6).png
 [103110]: pictures/CIII.11(0).png
+[193111]: pictures/III.11(1).png
+[193112]: pictures/III.11(2).png
+[193113]: pictures/III.11(3).png
+[193116]: pictures/III.11(6).png
 [104010]: pictures/CIV.1(0).png
+[194011]: pictures/IV.1(1).png
+[194012]: pictures/IV.1(2).png
+[194013]: pictures/IV.1(3).png
+[194016]: pictures/IV.1(6).png
 [104020]: pictures/CIV.2(0).png
+[194021]: pictures/IV.2(1).png
+[194022]: pictures/IV.2(2).png
+[194023]: pictures/IV.2(3).png
+[194026]: pictures/IV.2(6).png
 [104030]: pictures/CIV.3(0).png
+[194031]: pictures/IV.3(1).png
+[194032]: pictures/IV.3(2).png
+[194033]: pictures/IV.3(3).png
+[194036]: pictures/IV.3(6).png
 [105010]: pictures/CV.1(0).png
+[195017]: pictures/V.1(7).png
 [105020]: pictures/CV.2(0).png
+[195027]: pictures/V.2(7).png
 
 
 [//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')
