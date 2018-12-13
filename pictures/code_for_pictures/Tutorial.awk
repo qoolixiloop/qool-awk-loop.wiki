@@ -6,37 +6,34 @@
 # Interpreter/shebang: #!/usr/bin/awk -f
 # -----------------------------------------------------------------------------
 # Author: Roland Benz
-# Date: 11. Dec. 2018
-# -----------------------------------------------------------------------------
-# Remark: 
-#   AWK belongs to the C-family
+# Date: 13. Dec. 2018
 # -----------------------------------------------------------------------------
 # Content:
-# I) begin of USER DEFINEND FUNCTION block
-#   I.1) User defined function
+# I) begin of USER DEFINED FUNCTION block
+#   I.1) User defined function `myfunc()`
 # II) begin of BEGIN block
-#   II.1) Print some start info 
-#   II.2) Call an external command (no control over output)
-#   II.3) Call an external command (with control over output)
+#   II.1) Print some header message 
+#   II.2) Call an external command without control over output
+#   II.3) Call an external command with control over output
 #   II.4) Print the command line arguments `-v arg=`
 #   II.5) Print the command line arguments `arg`
 #   II.6) Make a calculation
 #   II.7) Make another caluculation
-#   II.8) Make a substring
-#   II.9) Split a string into an associative array (=Python dictionary / Java hash map)
-#   II.10) Check if Regex does match a string (or vice versa)
+#   II.8) Make a substring with `substr`
+#   II.9) Split a string into an associative array
+#   II.10) Check if Regex does match a string or vice versa
 #   II.11) Make an associative array
-#   II.12) Print if key is in dictionary
-#   II.13) Make a multi dimensional array (indexed with default separator \034 as 1\0341)
-#   II.14) Call user defined function 
+#   II.12) Print if key is in associative array
+#   II.13) Make a multi dimensional array 
+#   II.14) Call user defined function `myfunc()` 
 #   II.15) Print `key: value` pair
-#   II.16) Sort an array's values
-#   II.17) Sort array's key
+#   II.16) Sort an array's values `asort`
+#   II.17) Sort array's keys with `asorti`
 #   II.18) Print awk's internal variables
-#   II.19) Print file with shell command
+#   II.19) Print file with shell command `cat`
 #   II.20) Print file with `getline`
 #   II.21) Add file to process and print it
-#   II.22) Read whole file, substitute lines, and print to another file
+#   II.22) Read whole file, substitute lines, and print to another file with `>>` 
 #   II.23) Counter variable to see what happens in READ FILE block 
 # III) begin of READ FILE block 1
 #   III.1) Own counter to count loops, loops go over all READ FILE blocks
@@ -46,23 +43,23 @@
 #   III.5) Print awk's internal variables
 #   III.6) Apply a filter with `if` (put the regex on right hand side)
 #   III.7) Sum up field X
-#   III.8) Get a string and make a substitution on the string
-#   III.9) Get a string and make a substitution on the string
-#   III.10) Make a change to a line and write to another file
-#   III.11) Print file
+#   III.8) Get a string and make a substitution on the string with `gsub`
+#   III.9) Get a string and make a substitution on the string with `gensub`
+#   III.10) Make a change to a line and write to another file with `>>`
+#   III.11) Print file with `cat`
 # IV) begin of READ FILE block 2
-#   IV.1) Infos show: new block but still same loop, same variable values
-#   IV.2) Build a memory of previous field: fill associative array
-#   IV.3) Build a memory of previous lines: assign to variables (or ass. array)
+#   IV.1) Infos to show, that same loop, same variable values from prev. block
+#   IV.2) Build a memory of previous fields by filling associative array
+#   IV.3) Build a memory of previous lines by assigning to variables
 # V) begin of END block
 #   V.1) Print associative array from FILE block 2 
-#   V.2) Print some bye bye message
+#   V.2) Print some footer message
 # -----------------------------------------------------------------------------
 
 
 # I) begin of USER DEFINEND FUNCTION block
 # I.1) User defined function
-function myfunc(g_1, g_2,    l_1, l_2){
+function myfunc(g_1, g_2,    l_1, l_2){  #global-args <spaces> local-args
   print "-----I.1-------\n"
   printf("g_1=%s, g_2=%s, l_1=%s, l_2=%s", g_1, g_2, l_1,l_2)
   return 1234
@@ -74,16 +71,16 @@ function myfunc(g_1, g_2,    l_1, l_2){
 # II) begin of BEGIN block
 BEGIN{
   
-  # II.1) Print some start info 
+  # II.1) Print some header message 
   print "=====II.1==========================================================\n"
   print "start the awk script\n"
   print "===================================================================\n"
   
-  # II.2) Call an external command (no control over output)
+  # II.2) Call an external command without control over output
   print "\n-----II.2-------"                
   system("date");                       # `system("shell command")`
   
-  # II.3) Call an external command (with control over output)
+  # II.3) Call an external command with control over output
   print "\n-----II.3-------"
   cmd="date"                            # variable assignment
   cmd | getline out                     # `cmd |` calls cmd as a shell command
@@ -112,22 +109,22 @@ BEGIN{
   res = sin(pi/4)                            # sinus
   printf("res=%f\n", res)
 
-  # II.8) Make a substring
+  # II.8) Make a substring with `substr`
   print "\n-----II.8-------"
   string="this is a string to cut..."
   substring=substr(string,18,6)              #substr(string, from, length)
   printf("substring=%s\n",substring)
 
-  # II.9) Split a string into an associative array (=Python dictionary / Java hash map)
+  # II.9) Split a string into an associative array
   print "\n-----II.9-------"
   string="this;   is;;  a;string;;  to;;;; split"
   regex=";+[ ]*"                             # regex as delimiter
-  split(string, dict, regex, seps)           # splits string into dictionary
-  for (key in dict){                         # iterate through dictionary keys
-    printf("key=%s\nvalue=%s\n", key, dict[key])
+  split(string, dict, regex, seps)           # splits string into assoc. array
+  for (key in dict){                         # iterate through assoc. array keys
+    printf("key=%s\nvalue=%s\n", key, dict[key]) #same as Python dict / Java hash map
   }
 
-  # II.10) Check if Regex does match a string (or vice versa)
+  # II.10) Check if Regex does match a string or vice versa
   print "\n-----II.10-------"
   string="This is a test string: trying to match a regex"
   regex="test.*:"
@@ -143,19 +140,19 @@ BEGIN{
   dict["size"]=19.76
   printf("name=%s, size=%d\n", dict["name"], dict["size"])
 
-  # II.12) Print if key is in dictionary
+  # II.12) Print if key is in associative array
   print "\n-----II.12-------"
   key="size"
   if (key in dict){                          # checks if key exists
     printf("size=%d\n", dict[key])
   }
   
-  # II.13) Make a multi dimensional array (indexed with default separator \034 as 1\0341)
+  # II.13) Make a multi-dimensional array
   print "\n-----II.13-------"
-  mat[1][1]=99
+  mat[1][1]=99                       #indexed with separator \034 as 1\0341
   printf("mat_1_1=%d\n", mat[1][1]) 
 
-  # II.14) Call user defined function 
+  # II.14) Call user defined function `myfunc()`
   print "\n-----II.14-------"
   out=myfunc("hi","there","my","func")      
   printf("\nout=%d\n",out)
@@ -172,14 +169,14 @@ BEGIN{
     printf("arr_source:: %s : %s\n", key, arr_source[key])
   }
 
-  # II.16) Sort an array's values
+  # II.16) Sort an array's values with `asort`
   print "\n-----II.16-------"
   asort(arr_source, arr_dest)        # reads arr_source and sorts into arr_dest
   for (key in arr_dest){
     printf("arr_dest:: %s : %s\n", key, arr_dest[key])
   }
 
-  # II.17) Sort array's key
+  # II.17) Sort array's key with `asorti`
   print "\n-----II.17-------"
   asorti(arr_source,arr_dest)        # reads arr_source and sorts into arr_dest
   for (key in arr_dest){
@@ -210,7 +207,7 @@ BEGIN{
   printf("PROCINFO[\"strftime\"]=%s\n", PROCINFO["strftime"]) # time format
   printf("PROCINFO[\"FS\"]=%s\n", PROCINFO["FS"])             # field separator
 
-  # II.19) Print file with shell command
+  # II.19) Print file with shell command `cat`
   print "\n-----II.19-------"
   file = "./file_in_1.txt"
   print "file: " file
@@ -223,7 +220,7 @@ BEGIN{
   } 
   close(file)                       # always close file to be able to read again
   
-  # II.21) Add file to process and print it
+  # II.21) Add file to `ARGV` to process and print it
   print "\n-----II.21-------"
   file_new = "file_in_2.txt"        # assign new file to read
   print "file: " file_new
@@ -231,7 +228,7 @@ BEGIN{
   while ((getline<file_new) > 0) {print}
   close(file)                       #always close to be able to read again
   
-  # II.22) Read whole file, substitute lines, and print to another file
+  # II.22) Read whole file, substitute lines, and print to another file with `>>`
   print "\n-----II.22-------"
   file_in = "./file_in_1.txt"                # assign file to read from
   file_out = "./file_out_1.txt"              # assign file to write to
@@ -319,7 +316,7 @@ BEGIN{
   sum_col_4 += $4
   printf("sum_col_4=%d\n", sum_col_4)
 
-  # III.8) Get a string and make a substitution on the string
+  # III.8) Get a string and make a substitution on the string with `gsub`
   print "\n-----III.8-------"
   regex="l.{3}2"
   replacement="repl"
@@ -328,7 +325,7 @@ BEGIN{
   print "$0: " $0
   printf("target_string=%s\n", target_string)
 
-  # III.9) Get a string and make a substitution on the string
+  # III.9) Get a string and make a substitution on the string with `gensub`
   print "\n-----III.9-------"
   regex="l.{3}2"                   # `.{3}` three arbitrary symbols
   replacement="repl"
@@ -338,13 +335,13 @@ BEGIN{
   print "$0: " $0
   printf("target_string=%s\nresult=%s\n", target_string, result)
 
-  # III.10) Make a change to a line and write to another file
+  # III.10) Make a change to a line and write to another file with `>>`
   print "\n-----III.10-------"
   file_out= "./out_1_"FILENAME                     # assign file to write to
   printf ("write %s to %s \n", result, file_out)
   printf ("%s\n",result) >> file_out               # append line to file
 
-  # III.11) Print file
+  # III.11) Print file with `cat`
   print "\n-----III.11-------"
   file = "./file_in_1.txt"                         # assign file to read from 
   print "file: " file
@@ -356,17 +353,17 @@ BEGIN{
 
 # IV) begin of READ FILE block 2
 { 
-  # IV.1) Infos show: new block but still same loop, same variable values
+  #IV.1) Infos to show, that same loop, same variable values from prev. block
   print "\n-----IV.1-------"
   printf("NR=%s\n", NR)                 
   printf("counter=%d\n", counter)       
   
-  # IV.2) Build a memory of previous field: fill associative array
+  # IV.2) Build a memory of previous fields by filling associative array
   print "\n-----IV.2-------"
   { lines[$2]+=$4  }     # field 2 as key, field 4 as value
   { for (line in lines) print line, lines[line] }
   
-  # IV.3) Build a memory of previous lines: assign to variables (or ass. array)
+  # IV.3) Build a memory of previous lines by assigning to variables
   print "\n-----IV.3-------"
   prev_line_3 = prev_line_2
   prev_line_2 = prev_line_1
@@ -384,7 +381,7 @@ END{
   print "\n-----V.1-------"
   { for (line in lines) print line, lines[line] }
   
-  # V.2) Print some bye bye message
+  # V.2) Print some footer message
   print "\n-----V.2-------"
   print "end script" 
 

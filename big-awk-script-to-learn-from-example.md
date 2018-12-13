@@ -46,12 +46,12 @@
 >
 > All of these tools can be used to build any kind of finite state machine, that is needed to process the files. In one of my Bash tutorials, I used AWK to parse Bash scripts and extract help- and documentation information, like module-, function-, or task descriptions. Run with the Bash interpreter, AWK can also easily be fed with Shell variables. In this tutorial here, not the Bash, but the AWK interpreter is called on a file with `.awk` ending and  with the shebang `#!/usr/bin/awk -f`.  
 >
-> ![a][100001] pictures/C1.png  
-> ![a][100002] pictures/C2.png  
-> ![a][100003] pictures/C3.png  
-> ![a][100004] pictures/C4.png  
-> ![a][100005] pictures/C5.png  
-> ![a][100006] pictures/C6.png  
+> ![a][100001]  
+> ![a][100002]  
+> ![a][100003]  
+> ![a][100004]  
+> ![a][100005]  
+> ![a][100006]  
 >
 > The next subsection [B) THE AWK Script][3] is the main part of this tutorial, in which the code and its outputs are presented.
 >
@@ -119,10 +119,12 @@
 > <summary>📖  B-II.1) Print some header message   </summary>
 > 🌒
 >
-> ![a][102010]..
+> Nothing special here, just some header message. The output image shows the command I used to start the script.  
+>
+> ![a][102010]  
 >
 > *output:*  
-> ![a][192010]..
+> ![a][192010]  
 >
 > 🌒
 > </details>
@@ -131,6 +133,8 @@
 > <details>
 > <summary>📖  B-II.2) Call an external command without control over output </summary>
 > 🌒
+>
+> The built-in `system()` function is one way to call shell commands. In this case the output of the `date` command is printed into the shell. 
 >
 > ![a][102020]  
 >
@@ -145,10 +149,12 @@
 > <summary>📖  B-II.3) Call an external command with control over output </summary>
 > 🌒
 >
-> ![a][102030] pictures/CII.3(0).png
+> The pattern `cmd | getline out` executes whatever shell command is assigned to the `cmd` variable and the shell command output is written into variable `out`. Up to now, there is no printing into the shell. This happens in line 87 with the printf command.  
+>
+> ![a][102030]  
 >
 > *output:*  
-> ![a][192030] pictures/II.3(0).png
+> ![a][192030]  
 >
 > 🌒
 > </details>
@@ -158,10 +164,12 @@
 > <summary>📖  B-II.4) Print the command line arguments `-v arg=` </summary>
 > 🌒
 >
-> ![a][102040] pictures/CII.4(0).png
+> This piece of code is less about printing, but to show how command line arguments, passed to the script with the `-v` option, can be accessed. These arguments are only accessible within the BEGIN block, but can of course be assigned to a variable, that has global scope.  
+>
+> ![a][102040]  
 >
 > *output:*  
-> ![a][192040] pictures/II.4(0).png
+> ![a][192040]  
 >
 > 🌒
 > </details>
@@ -171,10 +179,12 @@
 > <summary>📖  B-II.5) Print the command line arguments `arg` </summary>
 > 🌒
 >
-> ![a][102050] pictures/CII.5(0).png
+> The internal variable `ARGV[]` holds the file names passed to the script with the command line call. As you saw in subsection B-II.1 I only passed one input file name to the script. `ARGV[0]` holds `awk` and subsequent indices hold the file names. Internal variable `ARGC` holds the number of elements in `ARGV[]`. As we will see later, as `ARGV[]` and `ARGC` are writable, i.e., one can easily add additional file names to it. Each file name in `ARGV[]` will later be read line by line, in what I called the READ FILE block.
+>
+> ![a][102050]  
 >
 > *output:*  
-> ![a][192050] pictures/II.5(0).png
+> ![a][192050]  
 >
 > 🌒
 > </details>
@@ -184,10 +194,12 @@
 > <summary>📖  B-II.6) Make a calculation </summary>
 > 🌒
 >
-> ![a][102060] pictures/CII.6(0).png
+> This shows that AWK also can be used as a calculator. It is equipped with all the basic arithmetic operators and can perform floating point arithmetic.  
+>
+> ![a][102060]  
 >
 > *output:*  
-> ![a][192060] pictures/II.6(0).png
+> ![a][192060]  
 >
 > 🌒
 > </details>
@@ -197,10 +209,12 @@
 > <summary>📖  B-II.7) Make another caluculation </summary>
 > 🌒
 >
-> ![a][102070] pictures/CII.7(0).png
+> AWK also provides a few trigonometric functions and the square root.  
+>
+> ![a][102070]  
 >
 > *output:*  
-> ![a][192070] pictures/II.7(0).png
+> ![a][192070]  
 >
 > 🌒
 > </details>
@@ -210,10 +224,12 @@
 > <summary>📖  B-II.8) Make a substring with `substr` </summary>
 > 🌒
 >
-> ![a][102080] pictures/CII.8(0).png
+> To cut a string out of a bigger string, we can use the substr() function. In the example below 6 characters are cut out, starting from character 18.
+>
+> ![a][102080]  
 >
 > *output:*  
-> ![a][192080] pictures/II.8(0).png
+> ![a][192080]  
 >
 > 🌒
 > </details>
@@ -223,10 +239,12 @@
 > <summary>📖  B-II.9) Split a string into an associative array  </summary>
 > 🌒
 >
-> ![a][102090] pictures/CII.9(0).png
+> The regex below is used to describe the delimiter as one or more semicolons followed by zero or more spaces. Passed together with the string into the split() function, cuts the string into pieces and assigns them to an associative array, called dict. Line 123 shows, how to loop through an array and the output shows the resulting `key:value` pairs printed in line 124.
+>
+> ![a][102090]  
 >
 > *output:*  
-> ![a][192090] pictures/II.9(0).png
+> ![a][192090]  
 >
 > 🌒
 > </details>
@@ -236,10 +254,12 @@
 > <summary>📖  B-II.10) Check if Regex does match a string or vice versa </summary>
 > 🌒
 >
-> ![a][102100] pictures/CII.10(0).png
+> The `match()` function is one of many ways to apply a regex to a string. The function output is shown in the two internal variables `RSTART and RLENGTH`
+>
+> ![a][102100]  
 >
 > *output:*  
-> ![a][192100] pictures/II.10(0).png
+> ![a][192100]  
 >
 > 🌒
 > </details>
@@ -249,10 +269,12 @@
 > <summary>📖  B-II.11) Make an associative array </summary>
 > 🌒
 >
-> ![a][102110] pictures/CII.11(0).png
+> The example below shows how to assign `key:value` pairs to an associative array. You probably may wonder, why the output shows a size of 19 and not 19.76. The value is stored correctly as foating point number, but the printf() function converts it to the chosen output format. `%s` for string `%d` for integer, `%f` for floats or doubles and some more like e.g. date.
+>
+> ![a][102110]  
 >
 > *output:*  
-> ![a][192110] pictures/II.11(0).png
+> ![a][192110]  
 >
 > 🌒
 > </details>
@@ -262,23 +284,27 @@
 > <summary>📖  B-II.12) Print if key is in associative array </summary>
 > 🌒
 >
-> ![a][102120] pictures/CII.12(0).png
+> This example shows, how to check, whether a key exists.
+>
+> ![a][102120]  
 >
 > *output:*  
-> ![a][192120] pictures/II.12(0).png
+> ![a][192120]  
 >
 > 🌒
 > </details>
 >
 >
 > <details>
-> <summary>📖  B-II.13) Make a multi dimensional array  </summary>
+> <summary>📖  B-II.13) Make a multi-dimensional array  </summary>
 > 🌒
 >
-> ![a][102130] pictures/CII.13(0).png
+> The variable `mat[1][1]` looks like a matrix in Matlab. But it is the same associative array we saw earlier, just in another dress. `var[1][1][1]` would also work. What is stored as key would be the string `1 SUBSEP 1 SUBSEP 1`, where `SEBSEP` is the internal variable that holds the separator. The default separator is \034.
+>
+> ![a][102130]  
 >
 > *output:*  
-> ![a][192130] pictures/II.13(0).png
+> ![a][192130]  
 >
 > 🌒
 > </details>
@@ -288,10 +314,14 @@
 > <summary>📖  B-II.14) Call user defined function `myfunc()` </summary>
 > 🌒
 >
-> ![a][102140] pictures/CII.14(0).png
+> In subsection B-I.1 the function was defined, and the image below shows how to call it, and also get a return value.  
+>
+> User defined functions can call each other and can be recursive. Function arguments are passed as value or as reference in case of associative arrays. This means, that e.g. a passed string argument points to a copy in memory, but the passed associative array argument point to the same array object. Any change made to the array inside the function changes the same object used outside of the function.
+>
+> ![a][102140]  
 >
 > *output:*  
-> ![a][192140] pictures/II.14(0).png
+> ![a][192140]  
 >
 > 🌒
 > </details>
@@ -301,10 +331,12 @@
 > <summary>📖  B-II.15) Print `key: value` pair </summary>
 > 🌒
 >
-> ![a][102150] pictures/CII.15(0).png
+> This example shows the fact, that associative array elements are not sorted. This is wanted by design. Sorted data structures are inefficient with respect to memory usage and/or speed.
+>
+> ![a][102150]  
 >
 > *output:*  
-> ![a][192150] pictures/II.15(0).png
+> ![a][192150]  
 >
 > 🌒
 > </details>
@@ -314,10 +346,12 @@
 > <summary>📖  B-II.16) Sort an array's values `asort` </summary>
 > 🌒
 >
-> ![a][102160] pictures/CII.16(0).png
+> The example shows how to sort the values of an associative array. The result is written into a new data structure `arr_dest`, in which the keys are replaced with an array index.
+>
+> ![a][102160]  
 >
 > *output:*  
-> ![a][192160] pictures/II.16(0).png
+> ![a][192160]  
 >
 > 🌒
 > </details>
@@ -327,10 +361,12 @@
 > <summary>📖  B-II.17) Sort array's keys with `asorti` </summary>
 > 🌒
 >
-> ![a][102170] pictures/CII.17(0).png
+> This example shows, that also the keys of an associated array can be sorted and stored into a new data structure.
+<
+> ![a][102170]  
 >
 > *output:*  
-> ![a][192170] pictures/II.17(0).png
+> ![a][192170]  
 >
 > 🌒
 > </details>
@@ -340,10 +376,12 @@
 > <summary>📖  B-II.18) Print awk's internal variables </summary>
 > 🌒
 >
-> ![a][102180] pictures/CII.18(0).png
+> The image below shows most of AWK's internal variables. Some of them have invisible symbols assigned. The record separators or -terminator ORS, RS and RT, e.g., have a newline assigned, as can be seen in the output.
+>
+> ![a][102180]  
 >
 > *output:*  
-> ![a][192180] pictures/II.18(0).png
+> ![a][192180]  
 >
 > 🌒
 > </details>
@@ -353,10 +391,12 @@
 > <summary>📖  B-II.19) Print file with shell command `cat` </summary>
 > 🌒
 >
-> ![a][102190] pictures/CII.19(0).png
+> We already saw the function `system()` in B-II.2), which is able to execute shell commands. And `cat` is one way to print the content of a file.  
+>
+> ![a][102190]  
 >
 > *output:*  
-> ![a][192190] pictures/II.19(0).png
+> ![a][192190]  
 >
 > 🌒
 > </details>
@@ -365,6 +405,8 @@
 > <details>
 > <summary>📖  B-II.20) Print file with `getline` </summary>
 > 🌒
+>
+> What we do here, is actually simulate a nested READ FILE block within the BEGIN block. When reading a file as shown in the image below, an moving iterator is pointing to the line to be read next. In order to read the same file again in the same script, it has to be closed first.
 >
 > ![a][102200] pictures/CII.20(0).png
 >
@@ -379,10 +421,12 @@
 > <summary>📖  B-II.21) Add file to process and print it </summary>
 > 🌒
 >
-> ![a][102210] pictures/CII.21(0).png
+> This example shows on line 227,  how a new file name is added to the `ARGV[]` variable. On 228 the file is read line by line, printed to the shell, and then closed.
+>
+> ![a][102210]  
 >
 > *output:*  
-> ![a][192210] pictures/II.21(0).png
+> ![a][192210]  
 >
 > 🌒
 > </details>
@@ -392,10 +436,12 @@
 > <summary>📖  B-II.22) Read whole file, substitute lines, and print to another file with `>>` </summary>
 > 🌒
 >
-> ![a][102220] pictures/CII.22(0).png
+> This example reads a file line by line, checks each line and feeds it into the `gsub()` function. `gsub()` checks for a match between the line and the defined Regex and replaces the matched part with what is stored in the variable `replacement`. In line 240 the resulting line is printed to the shell and in line 241 to a file.
+>
+> ![a][102220]  
 >
 > *output:*  
-> ![a][192220] pictures/II.22(0).png
+> ![a][192220]  
 >
 > 🌒
 > </details>
@@ -405,10 +451,12 @@
 > <summary>📖  B-II.23) Counter variable to see what happens in READ FILE block  </summary>
 > 🌒
 >
-> ![a][102230] pictures/CII.23(0).png
+> Here two variables are defined. One holding a character and one holding a number. After that the BEGIN block ends and the READ FILE block 1 starts. It will be interesting to see, what happens to the variables, we defined here.
+>
+> ![a][102230]  
 >
 > *output:*  
-> ![a][192230] pictures/II.23(0).png
+> ![a][192230]  
 >
 > 🌒
 > </details>
@@ -1183,6 +1231,12 @@ qoolixiloop, 13. Dec. 2018
 [2]: #a-the-content-of-this-tutorial
 [3]: #b-the-awk-script
 [4]: #c-the-whole-awk-script-in-text-form
+
+[50]: pictures/aaa_in_1.png
+[51]: pictures/aaa_in_2.png
+[52]: pictures/aaa_out_1.png
+[53]: pictures/aaa_out_1_of_in_1.png
+[54]: pictures/aaa_out_1_of_in_2.png
 
 [100001]: pictures/C1.png
 [100002]: pictures/C2.png
