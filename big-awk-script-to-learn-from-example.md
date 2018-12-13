@@ -471,17 +471,27 @@
 > <summary>📖  B-III.1) Own counter to count loops, loops go over all READ FILE blocks </summary>
 > 🌕
 >
-> ![a][103010] pictures/CIII.1(0).png
+> Here we have a lot of information. By looking at the first output image, we see that the two counter variables, defined in the BEGIN block are handled differently. The variable `counterx` is reused to point to a new interger object initialized with `0`, while the variable `counter` is used as defined before in the BEGIN block.  
+>
+> Images two and three show the two input files, whose names are stored in the ARGV[] variable, and which are read line by line. Both files hold four lines each, which makes eight lines in total. The output shows eight images, one for each iteration and line read. As can be seen in the first image on line 261 the current line is stored in the internal variable `$0`.  
+>
+> Just to be clear, the loop goes through the whole READ FILE block. The variable `$0` holds the same input file line, from script line 255 of this subsection to script line 371 of subsection B-IV.3.  
+>
+> ![a][103010]  
+>
+> input files:  
+> ![a][50]  
+> ![a][51]  
 >
 > *output:*  
-> ![a][193010] pictures/III.1(0).png
-> ![a][193011] pictures/III.1(1).png
-> ![a][193012] pictures/III.1(2).png
-> ![a][193013] pictures/III.1(3).png
-> ![a][193014] pictures/III.1(4).png
-> ![a][193015] pictures/III.1(5).png
-> ![a][193016] pictures/III.1(6).png
-> ![a][193017] pictures/III.1(7).png
+> ![a][193010]  
+> ![a][193011]  
+> ![a][193012]  
+> ![a][193013]  
+> ![a][193014]  
+> ![a][193015]  
+> ![a][193016]  
+> ![a][193017]  
 >
 > 🌕
 > </details>
@@ -491,17 +501,19 @@
 > <summary>📖  B-III.2) Skip line X in each read input file </summary>
 > 🌕
 >
-> ![a][103020] pictures/CIII.2(0).png
+> This and the following two subsections show, how to skip lines and files, as soon as a certain condition is fulfilled. This is equivalent to a `continue` statement in a for- or while loop, which interrupts execution of the current iteration and jumps to the top of the loop, increasing the iterator by one. 
+>
+> ![a][103020]  
 >
 > *output:*  
-> ![a][193020] pictures/III.2(0).png
-> ![a][193021] pictures/III.2(1).png
-> ![a][193022] pictures/III.2(2).png
-> ![a][193023] pictures/III.2(3).png
-> ![a][193024] pictures/III.2(4).png
-> ![a][193025] pictures/III.2(5).png
-> ![a][193026] pictures/III.2(6).png
-> ![a][193027] pictures/III.2(7).png
+> ![a][193020]  
+> ![a][193021]  
+> ![a][193022]  
+> ![a][193023]  
+> ![a][193024]  
+> ![a][193025]  
+> ![a][193026]  
+> ![a][193027]  
 >
 > 🌕
 > </details>
