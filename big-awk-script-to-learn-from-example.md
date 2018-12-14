@@ -818,7 +818,7 @@
 > <summary>📖  B-IV.1) Infos to show, that same loop, same variable values from prev. block </summary>
 > 🌕
 >
->
+> The code shown below prints the internal variable `NR` and the user defined variable `counter`, which was first used in subsection B-II.23 of the BEGIN block. The resulting outputs show, that the READ FILE block can be divided into several subblocks, each of them sharing the same loop over the lines of the defined input files.  
 >
 > ![code][104010]  
 >
@@ -843,7 +843,9 @@
 > <summary>📖  B-IV.2) Build a memory of previous fields by filling associative array </summary>
 > 🌕
 >
+> In code line 363 the internal variables `$2` and `$4` are used to fill an associative array with `key:value` pairs. At each iteration reaching this line of code, it will be checked, whether the key already exists. If it does not exist, as in iterations 2, 3, 4 a new key-value pair is created and printed. In iteration 7 the key `line3` already exists and the value is added to the already existing value, because of the `+=` operator. 
 >
+> In case, we would like to store previous lines into an associative Array, we would need a unique key like the internal variable `NR` and the value of the internal variable `$0`.
 >
 > ![code][104020]  
 >
@@ -868,7 +870,11 @@
 > <summary>📖  B-IV.3) Build a memory of previous lines by assigning to variables </summary>
 > 🌕
 >
+> This example shows, how to store the three previous lines loaded into the loop. We could of course also use an associative array as described in the last example.
 >
+> This ability to build a memory is what makes AWK so much stronger than e.g. `Grep`, which can only process one single line at a time. This ability suddenly opens a whole new field of possible applications. Many problem can be solved theortically as one or more finite state machines and implemented in an AWK script.
+>
+> Not shown in this tutorial, but a memory also allows to define and set various types of flags. I e.g. used flags in an AWK function, described [here][403], to parse Bash scripts and print out help- and documentation information into the shell. 
 >
 > ![code][104030]  
 >
