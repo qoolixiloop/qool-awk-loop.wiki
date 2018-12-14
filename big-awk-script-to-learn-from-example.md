@@ -38,7 +38,7 @@
 > <summary>📖  A) show me the content of the tutorial </summary>
 > 📚
 >
-> Each topic or learning objective shown in the images below is one folded subsection in the tutorial. Each subsection contains an image with syntax highlighting as well as its output, or outputs, if it is part of the loop in the READ FILE block. Before you start, I suggest you read the following three paragraphs, which  give a good summary of Gnu AWK's main components and architecture.
+> Each topic or learning objective shown in the images below is one folded subsection in the tutorial. Each subsection contains an image with syntax highlighting as well as its output, or outputs, if it is part of the loop in the READ FILE block. Before you start, I suggest you read the following three paragraphs, which  give a good summary of Gnu AWK's main components and architecture.  
 >
 > Being part of the C-family, Gnu AWK has the same flow control structures for branching and looping as all other high level languages. Its main data structure is an associative array, what is known as dictionary in Python, hash map in Java and can even be used like a Matrix in Matlab. Other features are extended Regex, very strong string manipulation tools, calculations with floating point arithmetic, many useful internal variables, user defined functions and two different ways to call shell commands.  
 >
@@ -46,12 +46,12 @@
 >
 > All of these tools can be used to build any kind of finite state machine, that is needed to process the files. In one of my Bash tutorials, I used AWK to parse Bash scripts and extract help- and documentation information, like module-, function-, or task descriptions. Run with the Bash interpreter, AWK can also easily be fed with Shell variables. In this tutorial here, not the Bash, but the AWK interpreter is called on a file with `.awk` ending and  with the shebang `#!/usr/bin/awk -f`.  
 >
-> ![a][100001]  
-> ![a][100002]  
-> ![a][100003]  
-> ![a][100004]  
-> ![a][100005]  
-> ![a][100006]  
+> ![table of contents][100001]  
+> ![table of contents][100002]  
+> ![table of contents][100003]  
+> ![table of contents][100004]  
+> ![table of contents][100005]  
+> ![table of contents][100006]  
 >
 > The next subsection [B) THE AWK Script][3] is the main part of this tutorial, in which the code and its outputs are presented.
 >
@@ -88,13 +88,13 @@
 >
 > ![learning objectives][100004]  
 >
-> The purpose of this additional READ FILE block 2 is mainly to demonstrate, that the loop does not make halt at the end of the first READ FILE block. In fact, to nicely structure the code, one can add as many as needed. The image below shows the tasks I placed into this block.
+> The purpose of this additional READ FILE block 2 is mainly to demonstrate, that the loop does not make halt at the end of the first READ FILE block. In fact, to nicely structure the code, one can add as many as needed. The image below shows the tasks I placed into this block.  
 >
-> ![learning objectives][100005]
+> ![learning objectives][100005]  
 >
-> The END block is executed directly after the loop within the READ FILE blocks is completed or the loop is terminated before reading all lines or all files. Since one of the main purposes of AWK is to parse huge log files and extract infomation into human readable reports, the END block can, e.g., be used to add a footer or some summary information.
+> The END block is executed directly after the loop within the READ FILE blocks is completed or the loop is terminated before reading all lines or all files. Since one of the main purposes of AWK is to parse huge log files and extract infomation into human readable reports, the END block can, e.g., be used to add a footer or some summary information.  
 >
-> ![learning objectives][100006]
+> ![learning objectives][100006]  
 >
 > 🌑
 > </details>
@@ -134,7 +134,7 @@
 > <summary>📖  B-II.2) Call an external command without control over output </summary>
 > 🌒
 >
-> The built-in `system()` function is one way to call shell commands. In this case the output of the `date` command is printed into the shell. 
+> The built-in `system()` function is one way to call shell commands. In this case the output of the `date` command is printed into the shell.  
 >
 > ![a][102020]  
 >
@@ -179,7 +179,7 @@
 > <summary>📖  B-II.5) Print the command line arguments `arg` </summary>
 > 🌒
 >
-> The internal variable `ARGV[]` holds the file names passed to the script with the command line call. As you saw in subsection B-II.1 I only passed one input file name to the script. `ARGV[0]` holds `awk` and subsequent indices hold the file names. Internal variable `ARGC` holds the number of elements in `ARGV[]`. As we will see later, as `ARGV[]` and `ARGC` are writable, i.e., one can easily add additional file names to it. Each file name in `ARGV[]` will later be read line by line, in what I called the READ FILE block.
+> The internal variable `ARGV[]` holds the file names passed to the script with the command line call. As you saw in subsection B-II.1 I only passed one input file name to the script. `ARGV[0]` holds `awk` and subsequent indices hold the file names. Internal variable `ARGC` holds the number of elements in `ARGV[]`. As we will see later, as `ARGV[]` and `ARGC` are writable, i.e., one can easily add additional file names to it. Each file name in `ARGV[]` will later be read line by line, in what I called the READ FILE block.  
 >
 > ![a][102050]  
 >
@@ -224,7 +224,7 @@
 > <summary>📖  B-II.8) Make a substring with `substr` </summary>
 > 🌒
 >
-> To cut a string out of a bigger string, we can use the substr() function. In the example below 6 characters are cut out, starting from character 18.
+> To cut a string out of a bigger string, we can use the substr() function. In the example below 6 characters are cut out, starting from character 18.  
 >
 > ![a][102080]  
 >
@@ -239,7 +239,7 @@
 > <summary>📖  B-II.9) Split a string into an associative array  </summary>
 > 🌒
 >
-> The regex below is used to describe the delimiter as one or more semicolons followed by zero or more spaces. Passed together with the string into the split() function, cuts the string into pieces and assigns them to an associative array, called dict. Line 123 shows, how to loop through an array and the output shows the resulting `key:value` pairs printed in line 124.
+> The regex below is used to describe the delimiter as one or more semicolons followed by zero or more spaces. Passed together with the string into the split() function, cuts the string into pieces and assigns them to an associative array, called dict. Line 123 shows, how to loop through an array and the output shows the resulting `key:value` pairs printed in line 124.  
 >
 > ![a][102090]  
 >
@@ -254,7 +254,7 @@
 > <summary>📖  B-II.10) Check if Regex does match a string or vice versa </summary>
 > 🌒
 >
-> The `match()` function is one of many ways to apply a regex to a string. The function output is shown in the two internal variables `RSTART and RLENGTH`
+> The `match()` function is one of many ways to apply a regex to a string. The function output is shown in the two internal variables `RSTART and RLENGTH`.  
 >
 > ![a][102100]  
 >
@@ -269,7 +269,7 @@
 > <summary>📖  B-II.11) Make an associative array </summary>
 > 🌒
 >
-> The example below shows how to assign `key:value` pairs to an associative array. You probably may wonder, why the output shows a size of 19 and not 19.76. The value is stored correctly as foating point number, but the printf() function converts it to the chosen output format. `%s` for string `%d` for integer, `%f` for floats or doubles and some more like e.g. date.
+> The example below shows how to assign `key:value` pairs to an associative array. You probably may wonder, why the output shows a size of 19 and not 19.76. The value is stored correctly as foating point number, but the printf() function converts it to the chosen output format. `%s` for string `%d` for integer, `%f` for floats or doubles and some more like e.g. date.  
 >
 > ![a][102110]  
 >
@@ -284,7 +284,7 @@
 > <summary>📖  B-II.12) Print if key is in associative array </summary>
 > 🌒
 >
-> This example shows, how to check, whether a key exists.
+> This example shows, how to check, whether a key exists.  
 >
 > ![a][102120]  
 >
@@ -299,7 +299,7 @@
 > <summary>📖  B-II.13) Make a multi-dimensional array  </summary>
 > 🌒
 >
-> The variable `mat[1][1]` looks like a matrix in Matlab. But it is the same associative array we saw earlier, just in another dress. `var[1][1][1]` would also work. What is stored as key would be the string `1 SUBSEP 1 SUBSEP 1`, where `SEBSEP` is the internal variable that holds the separator. The default separator is \034.
+> The variable `mat[1][1]` looks like a matrix in Matlab. But it is the same associative array we saw earlier, just in another dress. `var[1][1][1]` would also work. What is stored as key would be the string `1 SUBSEP 1 SUBSEP 1`, where `SEBSEP` is the internal variable that holds the separator. The default separator is \034.  
 >
 > ![a][102130]  
 >
@@ -316,7 +316,7 @@
 >
 > In subsection B-I.1 the function was defined, and the image below shows how to call it, and also get a return value.  
 >
-> User defined functions can call each other and can be recursive. Function arguments are passed as value or as reference in case of associative arrays. This means, that e.g. a passed string argument points to a copy in memory, but the passed associative array argument point to the same array object. Any change made to the array inside the function changes the same object used outside of the function.
+> User defined functions can call each other and can be recursive. Function arguments are passed as value or as reference in case of associative arrays. This means, that e.g. a passed string argument points to a copy in memory, but the passed associative array argument point to the same array object. Any change made to the array inside the function changes the same object used outside of the function.  
 >
 > ![a][102140]  
 >
@@ -331,7 +331,7 @@
 > <summary>📖  B-II.15) Print `key: value` pair </summary>
 > 🌒
 >
-> This example shows the fact, that associative array elements are not sorted. This is wanted by design. Sorted data structures are inefficient with respect to memory usage and/or speed.
+> This example shows the fact, that associative array elements are not sorted. This is wanted by design. Sorted data structures are inefficient with respect to memory usage and/or speed.  
 >
 > ![a][102150]  
 >
@@ -346,7 +346,7 @@
 > <summary>📖  B-II.16) Sort an array's values `asort` </summary>
 > 🌒
 >
-> The example shows how to sort the values of an associative array. The result is written into a new data structure `arr_dest`, in which the keys are replaced with an array index.
+> The example shows how to sort the values of an associative array. The result is written into a new data structure `arr_dest`, in which the keys are replaced with an array index.  
 >
 > ![a][102160]  
 >
@@ -361,7 +361,7 @@
 > <summary>📖  B-II.17) Sort array's keys with `asorti` </summary>
 > 🌒
 >
-> This example shows, that also the keys of an associated array can be sorted and stored into a new data structure.
+> This example shows, that also the keys of an associated array can be sorted and stored into a new data structure.  
 <
 > ![a][102170]  
 >
@@ -376,7 +376,7 @@
 > <summary>📖  B-II.18) Print awk's internal variables </summary>
 > 🌒
 >
-> The image below shows most of AWK's internal variables. Some of them have invisible symbols assigned. The record separators or -terminator ORS, RS and RT, e.g., have a newline assigned, as can be seen in the output.
+> The image below shows most of AWK's internal variables. Some of them have invisible symbols assigned. The record separators or -terminator ORS, RS and RT, e.g., have a newline assigned, as can be seen in the output.  
 >
 > ![a][102180]  
 >
@@ -406,7 +406,7 @@
 > <summary>📖  B-II.20) Print file with `getline` </summary>
 > 🌒
 >
-> What we do here, is actually simulate a nested READ FILE block within the BEGIN block. When reading a file as shown in the image below, an moving iterator is pointing to the line to be read next. In order to read the same file again in the same script, it has to be closed first.
+> What we do here, is actually simulate a nested READ FILE block within the BEGIN block. When reading a file as shown in the image below, an moving iterator is pointing to the line to be read next. In order to read the same file again in the same script, it has to be closed first.  
 >
 > ![a][102200] pictures/CII.20(0).png
 >
@@ -421,7 +421,7 @@
 > <summary>📖  B-II.21) Add file to process and print it </summary>
 > 🌒
 >
-> This example shows on line 227,  how a new file name is added to the `ARGV[]` variable. On 228 the file is read line by line, printed to the shell, and then closed.
+> This example shows on line 227,  how a new file name is added to the `ARGV[]` variable. On 228 the file is read line by line, printed to the shell, and then closed.  
 >
 > ![a][102210]  
 >
@@ -436,7 +436,7 @@
 > <summary>📖  B-II.22) Read whole file, substitute lines, and print to another file with `>>` </summary>
 > 🌒
 >
-> This example reads a file line by line, checks each line and feeds it into the `gsub()` function. `gsub()` checks for a match between the line and the defined Regex and replaces the matched part with what is stored in the variable `replacement`. In line 240 the resulting line is printed to the shell and in line 241 to a file.
+> This example reads a file line by line, checks each line and feeds it into the `gsub()` function. `gsub()` checks for a match between the line and the defined Regex and replaces the matched part with what is stored in the variable `replacement`. In line 240 the resulting line is printed to the shell and in line 241 to a file.  
 >
 > ![a][102220]  
 >
@@ -451,7 +451,7 @@
 > <summary>📖  B-II.23) Counter variable to see what happens in READ FILE block  </summary>
 > 🌒
 >
-> Here two variables are defined. One holding a character and one holding a number. After that the BEGIN block ends and the READ FILE block 1 starts. It will be interesting to see, what happens to the variables, we defined here.
+> Here two variables are defined. One holding a character and one holding a number. After that the BEGIN block ends and the READ FILE block 1 starts. It will be interesting to see, what happens to the variables, we defined here.  
 >
 > ![a][102230]  
 >
@@ -477,7 +477,7 @@
 >
 > The images two and three show the two input files, whose names are stored in the ARGV[] variable, and which are going to be read line by line. Both files hold four lines each, which makes eight lines in total. The output shows eight images, one for each iteration and line read. As can be seen in the first image on line 261 the current line is stored in the internal variable `$0`.  
 >
-> Just to be clear, the loop goes through the whole READ FILE block. The variable `$0` holds the same input file line, from script line 255 of this subsection to script line 371 of subsection B-IV.3). 
+> Just to be clear, the loop goes through the whole READ FILE block. The variable `$0` holds the same input file line, from script line 255 of this subsection to script line 371 of subsection B-IV.3).  
 >
 >In this as well as in each of the following examples, the output images are show together with the infomation, to which iteration step it belongs. This is necessary, becaus in the following three examples, we will se how to terminate the loop for a certain input line or input file, jump directly to start of the loop at script line 255 and go on with the next input line or the next input file.  
 >
@@ -522,9 +522,9 @@
 >
 > This and the following two subsections show, how to skip input lines or whole input files, as soon as a certain condition is fulfilled. This is equivalent to a `continue` statement in a for- or while loop. It interrupts the execution of the current iteration, jumps to the top of the loop, increases the iterator by one and loads either the next input line or the first line of the next input file into the internal variable `$0`.  
 >
-> As we can see in the images of the output at iteration 1 and at iteration 5, the condition at code line 267 is fulfilled, which checks, whether the currently loaded line is the first line of the currently loaded file. This is useful, e.g., to skip table headers. The execution of the currently loaded line is immediately terminated. This is done with the `next` statement.
+> As we can see in the images of the output at iteration 1 and at iteration 5, the condition at code line 267 is fulfilled, which checks, whether the currently loaded line is the first line of the currently loaded file. This is useful, e.g., to skip table headers. The execution of the currently loaded line is immediately terminated. This is done with the `next` statement.  
 >
-> AWK has two internal variable to count iterations. `FNR` is set to 1, with each new input file that is loaded. `NR` on the other hand is set to 1, when the first input file is loaded and the counter increased which every new line. With `NR` all input files together seem to be only one big input file.
+> AWK has two internal variable to count iterations. `FNR` is set to 1, with each new input file that is loaded. `NR` on the other hand is set to 1, when the first input file is loaded and the counter increased which every new line. With `NR` all input files together seem to be only one big input file.  
 >
 > ![code][103020]  
 >
@@ -561,9 +561,9 @@
 > <summary>📖  B-III.3) Skip a line X, all files are seen as only one big file </summary>
 > 🌕
 >
-> In this example, the internal variable `NR` is used in the condition to be checked. As can be see in line 272, if the input line counter `NR` is set to 6, which is the case, when the 6th line is loaded, the condition becomes true. Similar to what was shown in the last example, the `next` statement terminates the iteration step and the programm jumps to code line 255, seen in subsection B-III.1)
+> In this example, the internal variable `NR` is used in the condition to be checked. As can be see in line 272, if the input line counter `NR` is set to 6, which is the case, when the 6th line is loaded, the condition becomes true. Similar to what was shown in the last example, the `next` statement terminates the iteration step and the programm jumps to code line 255, seen in subsection B-III.1).  
 >
-> By looking at the output, we also notice, that iteration 1 and 5 indeed never reach the block of code shown in the image below.
+> By looking at the output, we also notice, that iteration 1 and 5 indeed never reach the block of code shown in the image below.  
 >
 > ![code][103030]  
 >
@@ -597,11 +597,11 @@
 >
 > In code line 279, the condition to be checked, is whether the currently loaded input line `FILENAME` is line 4 `FNR=4 ` of input file 2 `ARGV[2]`.  
 >
-> This condition will only be fulfilled at iteration 8. At this point, the current iteration step is terminated and the programm jumps to code line 255, shown in subsection B-III-1). Then the input file counter `ARGIND` is increase by one and the content of ARGV[ARGIND] is written into the internal variable `FILENAME`. 
+> This condition will only be fulfilled at iteration 8. At this point, the current iteration step is terminated and the programm jumps to code line 255, shown in subsection B-III-1). Then the input file counter `ARGIND` is increase by one and the content of ARGV[ARGIND] is written into the internal variable `FILENAME`.  
 >
-> In case the internal variable `FILENAME` contains a string with a file name, AWK tries to open the file, and on success, to load its first line. This is what happens after iteration 4 normally ended, but at iteration 8 the internal variable `FILENAME` will be empty, because ARGV[] only contains two file names.
+> In case the internal variable `FILENAME` contains a string with a file name, AWK tries to open the file, and on success, to load its first line. This is what happens after iteration 4 normally ended, but at iteration 8 the internal variable `FILENAME` will be empty, because ARGV[] only contains two file names.  
 >
-> Now, this means, that after iteration 8 is terminated, the loop over all the FILE READ blocks is terminated as well. As we will see later, the programm then jumps to the beginning of the END block.
+> Now, this means, that after iteration 8 is terminated, the loop over all the FILE READ blocks is terminated as well. As we will see later, the programm then jumps to the beginning of the END block.  
 >
 > ![code][103040]  
 >
@@ -630,9 +630,7 @@
 > <summary>📖  B-III.5) Print awk's internal variables </summary>
 > 🌕
 >
-> In this example, AWK's internal variables are printed again into the shell. As
-> a result of the three previous blocks, which terminated iterations under
-> certain conditions, only four iterations reach the code shown in the image below. This can be seen by looking at the output images, which are only generated for iterations 2,3,4 and 7. The variable list is the same as in subsection B-II.18)
+> In this example, AWK's internal variables are printed again into the shell. As a result of the three previous blocks, which terminated iterations under certain conditions, only four iterations reach the code shown in the image below. This can be seen by looking at the output images, which are only generated for iterations 2,3,4 and 7. The variable list is the same as in subsection B-II.18).  
 >
 > ![code][103050]  
 >
@@ -659,11 +657,11 @@
 > 🌕
 >
 > AWK is extremly flexible with respect to the filtering out of input lines. In
-> fact, even the whole READ FILE block could be preceded with a Regular expression and only those lines, passing the test condition, would be allowed to be processed within the READ FILE block. I think this would be the way to go, for special cases and command line one-liners. But, within a big AWK script, I like the code to behave similar to other high level programming languages.
+> fact, even the whole READ FILE block could be preceded with a Regular expression and only those lines, passing the test condition, would be allowed to be processed within the READ FILE block. I think this would be the way to go, for special cases and command line one-liners. But, within a big AWK script, I like the code to behave similar to other high level programming languages.  
 >
-> Line 310 shows test condition is a Regex within an if-statement. `~` means match and `!~` means no match. With one exception the Regex part is always on the **right hand side**. The exception would be, that you know, what you are doing and the strange behaviour is exactly what you want.
+> Line 310 shows test condition is a Regex within an if-statement. `~` means match and `!~` means no match. With one exception the Regex part is always on the **right hand side**. The exception would be, that you know, what you are doing and the strange behaviour is exactly what you want.  
 >
-> What the Regex in line 310 actually does, is filtering out iteration 4 (and also iteration 8, if it had not been terminated in subsection B-III.4 before reaching this block of code. As will be explained later in subsection B-IV-3 `prev_line_X` are variables to keep a memory of lines loaded in previous iterations. So this variable used here `prev_line_2`, holds the line two iterations before. Being in iteration 4 and looking back two iterations, we are at iteration 2 with the loaded line `f1 line2 b 2`. This matches the given Regex. The dots in the Regex are operators to match any symbol, character or number. So e.g, lxxx2 would also match.
+> What the Regex in line 310 actually does, is filtering out iteration 4 (and also iteration 8, if it had not been terminated in subsection B-III.4 before reaching this block of code. As will be explained later in subsection B-IV-3 `prev_line_X` are variables to keep a memory of lines loaded in previous iterations. So this variable used here `prev_line_2`, holds the line two iterations before. Being in iteration 4 and looking back two iterations, we are at iteration 2 with the loaded line `f1 line2 b 2`. This matches the given Regex. The dots in the Regex are operators to match any symbol, character or number. So e.g, lxxx2 would also match.  
 >
 > ![code][103060]  
 >
@@ -713,7 +711,7 @@
 > <summary>📖  B-III.8) Get a string and make a substitution on the string with `gsub` </summary>
 > 🌕
 >
-> We have already seen the function `gsub()` in subsection B-II-22) of the BEGIN block. The internal variable `$0` holds the currently loaded line, and the Regex looks for an `l` followed by three arbitrary symbols `.{3}` followed by a `2`, which matches e.g. `line2`. So, we see in the output image of iteration 2 that the variable `target_string` has the substitution text `repl` in it.
+> We have already seen the function `gsub()` in subsection B-II-22) of the BEGIN block. The internal variable `$0` holds the currently loaded line, and the Regex looks for an `l` followed by three arbitrary symbols `.{3}` followed by a `2`, which matches e.g. `line2`. So, we see in the output image of iteration 2 that the variable `target_string` has the substitution text `repl` in it.  
 >
 > ![code][103080]  
 >
@@ -738,7 +736,7 @@
 > <summary>📖  B-III.9) Get a string and make a substitution on the string with `gensub` </summary>
 > 🌕
 >
-> The only difference between the built-in functions `gsub()` and `gensub()` is that in the former, the target string to be searched is overwritten, and in the latter, it remains untouched and the result is writtten into a separate variable, which I called `result`.
+> The only difference between the built-in functions `gsub()` and `gensub()` is that in the former, the target string to be searched is overwritten, and in the latter, it remains untouched and the result is writtten into a separate variable, which I called `result`.  
 >
 > ![code][103090]  
 >
@@ -763,7 +761,7 @@
 > <summary>📖  B-III.10) Make a change to a line and write to another file with `>>` </summary>
 > 🌕
 >
-> In this example the string of the variable `result`, which was calculated at line 324 of the previous example, is printed into the shell as well as appended `>>` into the defined output file.  After running the whole script the output file will hold the lines of iterations 2, 3, 4, and 7, which reach this block of code.
+> In this example the string of the variable `result`, which was calculated at line 324 of the previous example, is printed into the shell as well as appended `>>` into the defined output file.  After running the whole script the output file will hold the lines of iterations 2, 3, 4, and 7, which reach this block of code.  
 >
 > ![code][103100]  
 >
@@ -788,7 +786,7 @@
 > <summary>📖  B-III.11) Print file with `cat` </summary>
 > 🌕
 >
-> The example below shows, that also within the READ FILE block, the built-in function `system()` can be used to call shell commands. We already saw the `cat` command in subsection B-II.29), which can be used to print out a file into the shell.
+> The example below shows, that also within the READ FILE block, the built-in function `system()` can be used to call shell commands. We already saw the `cat` command in subsection B-II.29), which can be used to print out a file into the shell.  
 >
 > ![code][103110]  
 >
@@ -843,9 +841,9 @@
 > <summary>📖  B-IV.2) Build a memory of previous fields by filling associative array </summary>
 > 🌕
 >
-> In code line 363 the internal variables `$2` and `$4` are used to fill an associative array with `key:value` pairs. At each iteration reaching this line of code, it will be checked, whether the key already exists. If it does not exist, as in iterations 2, 3, 4 a new key-value pair is created and printed. In iteration 7 the key `line3` already exists and the value is added to the already existing value, because of the `+=` operator. 
+> In code line 363 the internal variables `$2` and `$4` are used to fill an associative array with `key:value` pairs. At each iteration reaching this line of code, it will be checked, whether the key already exists. If it does not exist, as in iterations 2, 3, 4 a new key-value pair is created and printed. In iteration 7 the key `line3` already exists and the value is added to the already existing value, because of the `+=` operator.  
 >
-> In case, we would like to store previous lines into an associative Array, we would need a unique key like the internal variable `NR` and the value of the internal variable `$0`.
+> In case, we would like to store previous lines into an associative Array, we would need a unique key like the internal variable `NR` and the value of the internal variable `$0`.  
 >
 > ![code][104020]  
 >
@@ -870,11 +868,11 @@
 > <summary>📖  B-IV.3) Build a memory of previous lines by assigning to variables </summary>
 > 🌕
 >
-> This example shows, how to store the three previous lines loaded into the loop. We could of course also use an associative array as described in the last example.
+> This example shows, how to store the three previous lines loaded into the loop. We could of course also use an associative array as described in the last example.  
 >
-> This ability to build a memory is what makes AWK so much stronger than e.g. `Grep`, which can only process one single line at a time. This ability suddenly opens a whole new field of possible applications. Many problem can be solved theortically as one or more finite state machines and implemented in an AWK script.
+> This ability to build a memory is what makes AWK so much stronger than e.g. `Grep`, which can only process one single line at a time. This ability suddenly opens a whole new field of possible applications. Many problem can be solved theortically as one or more finite state machines and implemented in an AWK script.  
 >
-> Not shown in this tutorial, but a memory also allows to define and set various types of flags. I e.g. used flags in an AWK function, described [here][403], to parse Bash scripts and print out help- and documentation information into the shell. 
+> Not shown in this tutorial, but a memory also allows to define and set various types of flags. I e.g. used flags in an AWK function, described [here][403], to parse Bash scripts and print out help- and documentation information into the shell.  
 >
 > ![code][104030]  
 >
@@ -903,12 +901,12 @@
 > <summary>📖  B-V.1) Print associative array from FILE block 2  </summary>
 > 🌘
 >
->
+> This is the first example of the END block, which is executed as soon as the loop in the READ FILE block is either completed or terminated. Here, we just print the associative array from subsection B-IV.2). As expected this work perfectly fine.
 >
 > ![code][105010]  
 >
 > *output:*  
-> *after iteration 8*
+> *after iteration 8*  
 > ![output after iteration 8][195017]  
 >
 > 🌘
@@ -919,12 +917,17 @@
 > <summary>📖  B-V.2) Print some footer message </summary>
 > 🌘
 >
+> The last example just prints some footer message into the shell. The END block can e.g. be used to add summary information to a report, which was generated by parsing log files, tables or HTML- and XML files. For HTML files of course already exist highly efficent tools, which can e.g. be used within a Python script.
 >
+>
+> That's it, congratulation! We already reached the end of one of the most informative and comprehensive free tutorials about Gnu AWK scripting, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][52] below or even visit one of my other repositories. You can find all the links on the [Home page][402] of this Wiki repository. If you would like to make a donation you can go to the [About Me][53] section or click the Paypal Donate-button. 
+>
+> Thank you very much for reading this tutorial. I hope you enjoyed it!
 >
 > ![code][105020]  
 >
 > *output:*  
-> *after iteration 8*
+> *after iteration 8*  
 > ![output after iteration 8][195027]  
 >
 > 🌘
