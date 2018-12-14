@@ -595,7 +595,13 @@
 > <summary>📖  B-III.4) Skip input file X </summary>
 > 🌕
 >
+> In code line 279, the condition to be checked, is whether the currently loaded input line `FILENAME` is line 4 `FNR=4 ` of input file 2 `ARGV[2]`.  
 >
+> This condition will only be fulfilled at iteration 8. At this point, the current iteration step is terminated and the programm jumps to code line 255, shown in subsection B-III-1). Then the input file counter `ARGIND` is increase by one and the content of ARGV[ARGIND] is written into the internal variable `FILENAME`. 
+>
+> In case the internal variable `FILENAME` contains a string with a file name, AWK tries to open the file, and on success, to load its first line. This is what happens after iteration 4 normally ended, but at iteration 8 the internal variable `FILENAME` will be empty, because ARGV[] only contains two file names.
+>
+> Now, this means, that after iteration 8 is terminated, the loop over all the FILE READ blocks is terminated as well. As we will see later, the programm then jumps to the beginning of the END block.
 >
 > ![code][103040]  
 >
@@ -624,7 +630,9 @@
 > <summary>📖  B-III.5) Print awk's internal variables </summary>
 > 🌕
 >
->
+> In this example, AWK's internal variables are printed again into the shell. As
+> a result of the three previous blocks, which terminated iterations under
+> certain conditions, only four iterations reach the code shown in the image below. This can be seen by looking at the output images, which are only generated for iterations 2,3,4 and 7. The variable list is the same as in subsection B-II.18)
 >
 > ![code][103050]  
 >
@@ -650,7 +658,12 @@
 > <summary>📖  B-III.6) Apply a filter with `if` (put the regex on right hand side)</summary>
 > 🌕
 >
+> AWK is extremly flexible with respect to the filtering out of input lines. In
+> fact, even the whole READ FILE block could be preceded with a Regular expression and only those lines, passing the test condition, would be allowed to be processed within the READ FILE block. I think this would be the way to go, for special cases and command line one-liners. But, within a big AWK script, I like the code to behave similar to other high level programming languages.
 >
+> Line 310 shows test condition is a Regex within an if-statement. `~` means match and `!~` means no match. With one exception the Regex part is always on the **right hand side**. The exception would be, that you know, what you are doing and the strange behaviour is exactly what you want.
+>
+> What the Regex in line 310 actually does, is filtering out iteration 4 (and also iteration 8, if it had not been terminated in subsection B-III.4 before reaching this block of code. As will be explained later in subsection B-IV-3 `prev_line_X` are variables to keep a memory of lines loaded in previous iterations. So this variable used here `prev_line_2`, holds the line two iterations before. Being in iteration 4 and looking back two iterations, we are at iteration 2 with the loaded line `f1 line2 b 2`. This matches the given Regex. The dots in the Regex are operators to match any symbol, character or number. So e.g, lxxx2 would also match.
 >
 > ![code][103060]  
 >
@@ -675,7 +688,7 @@
 > <summary>📖  B-III.7) Sum up field X </summary>
 > 🌕
 >
->
+> In code line 316, the line content of field 4, which is automatically stored into the internal variable `$4` for each new line loaded, is summed up into variable `sum_col_4`. This happens of course only for those iterations, which actually reach this line of source code.  
 >
 > ![code][103070]  
 >
@@ -700,7 +713,7 @@
 > <summary>📖  B-III.8) Get a string and make a substitution on the string with `gsub` </summary>
 > 🌕
 >
->
+> We have already seen the function `gsub()` in subsection B-II-22) of the BEGIN block. The internal variable `$0` holds the currently loaded line, and the Regex looks for an `l` followed by three arbitrary symbols `.{3}` followed by a `2`, which matches e.g. `line2`. So, we see in the output image of iteration 2 that the variable `target_string` has the substitution text `repl` in it.
 >
 > ![code][103080]  
 >
@@ -725,7 +738,7 @@
 > <summary>📖  B-III.9) Get a string and make a substitution on the string with `gensub` </summary>
 > 🌕
 >
->
+> The only difference between the built-in functions `gsub()` and `gensub()` is that in the former, the target string to be searched is overwritten, and in the latter, it remains untouched and the result is writtten into a separate variable, which I called `result`.
 >
 > ![code][103090]  
 >
@@ -750,7 +763,7 @@
 > <summary>📖  B-III.10) Make a change to a line and write to another file with `>>` </summary>
 > 🌕
 >
->
+> In this example the string of the variable `result`, which was calculated at line 324 of the previous example, is printed into the shell as well as appended `>>` into the defined output file.  After running the whole script the output file will hold the lines of iterations 2, 3, 4, and 7, which reach this block of code.
 >
 > ![code][103100]  
 >
@@ -775,7 +788,7 @@
 > <summary>📖  B-III.11) Print file with `cat` </summary>
 > 🌕
 >
->
+> The example below shows, that also within the READ FILE block, the built-in function `system()` can be used to call shell commands. We already saw the `cat` command in subsection B-II.29), which can be used to print out a file into the shell.
 >
 > ![code][103110]  
 >
